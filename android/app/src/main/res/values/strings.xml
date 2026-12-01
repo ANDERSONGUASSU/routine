@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Ritmo</string>
+    <string name="accessibility_service_description">Monitora apps abertos para aplicar o bloqueio de rotina do Ritmo.</string>
+    <string name="block_title">Aplicativo bloqueado</string>
+    <string name="block_progress">%1$d de %2$d pendentes</string>
+    <string name="block_until">Até %1$s</string>
+    <string name="block_open_ritmo">Abrir Ritmo</string>
+    <string name="block_back">Voltar</string>
 </resources>
