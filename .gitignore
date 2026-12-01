@@ -16,6 +16,8 @@ android/build/
 android/app/build/
 android/local.properties
 android/.cxx/
+.cxx/
+android/.kotlin/
 android/captures/
 *.apk
 *.aab
@@ -27,6 +29,7 @@ android/captures/
 # Assinatura e segredos
 *.jks
 *.keystore
+!android/app/debug.keystore
 keystore.properties
 .env
 .env.*
