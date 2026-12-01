@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "orchestrator",
+  "instructions": ["docs/rules/*.md"],
+  "experimental": {
+    "todo": true
+  },
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      "android/.gradle/**",
+      "android/build/**",
+      "android/app/build/**",
+      "coverage/**",
+      "artifacts/**"
+    ]
+  },
+  "permissions": [
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "git push --force*", "effect": "ask" },
+    { "action": "shell", "resource": "git reset --hard*", "effect": "ask" },
+    { "action": "shell", "resource": "git clean -*", "effect": "ask" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "ask" }
+  ]
+}

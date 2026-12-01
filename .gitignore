@@ -1,0 +1,51 @@
+# Dependências
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# React Native / Metro
+.metro-health-check*
+.expo/
+*.jsbundle
+ios/Pods/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.cxx/
+android/captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+.gradle/
+
+# Assinatura e segredos
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+!.env.example
+
+# Testes e cobertura
+coverage/
+.nyc_output/
+e2e/reports/
+maestro-report/
+
+# Editor / SO
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs / temporários
+*.log
+/tmp/
+artifacts/

@@ -1,0 +1,44 @@
+name: Develop
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: develop-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Detectar scaffold Android
+        id: detect
+        run: |
+          if [ -x android/gradlew ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-java@v4
+        if: steps.detect.outputs.ok == 'true'
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.detect.outputs.ok == 'true'
+      - name: APK debug (CD contínuo)
+        if: steps.detect.outputs.ok == 'true'
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Aviso sem scaffold
+        if: steps.detect.outputs.ok != 'true'
+        run: echo "::notice::android/ ainda não existe; build de develop pulado."
+      - uses: actions/upload-artifact@v4
+        if: steps.detect.outputs.ok == 'true'
+        with:
+          name: ritmo-debug-${{ github.sha }}
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+          if-no-files-found: warn

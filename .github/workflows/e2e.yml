@@ -1,0 +1,45 @@
+name: E2E
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  maestro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Instalar Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Emulador API 31 + fluxos
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          target: google_apis
+          arch: x86_64
+          profile: pixel_3a
+          script: |
+            if [ ! -d e2e ]; then echo "Sem e2e/; nada a rodar."; exit 0; fi
+            npm ci
+            npx react-native start --reset-cache > /tmp/metro.log 2>&1 &
+            for i in $(seq 1 60); do curl -fsS http://localhost:8081/status >/dev/null && break; sleep 2; done
+            cd android && ./gradlew :app:installDebug --no-daemon
+            cd ..
+            maestro test e2e
