@@ -19,7 +19,7 @@ export function App() {
           <Text
             style={[styles.title, dark ? styles.textDark : styles.textLight]}
           >
-            Ritmo
+            Rotina
           </Text>
           <Text
             style={[

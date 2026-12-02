@@ -1,4 +1,4 @@
-package dev.anderson.ritmo.policy
+package dev.anderson.rotina.policy
 
 import android.util.Log
 import java.io.File
@@ -62,6 +62,6 @@ class SnapshotStore(private val dir: File, private val isDebug: Boolean) {
 
     companion object {
         const val FILE_NAME = "policy_snapshot.json"
-        private const val TAG = "RitmoSnapshot"
+        private const val TAG = "RotinaSnapshot"
     }
 }

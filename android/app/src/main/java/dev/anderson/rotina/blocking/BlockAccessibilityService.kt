@@ -1,13 +1,13 @@
-package dev.anderson.ritmo.blocking
+package dev.anderson.rotina.blocking
 
 import android.accessibilityservice.AccessibilityService
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
-import dev.anderson.ritmo.BuildConfig
-import dev.anderson.ritmo.policy.Decision
-import dev.anderson.ritmo.policy.NativeAllowlist
-import dev.anderson.ritmo.policy.PolicyEngine
-import dev.anderson.ritmo.policy.SnapshotStore
+import dev.anderson.rotina.BuildConfig
+import dev.anderson.rotina.policy.Decision
+import dev.anderson.rotina.policy.NativeAllowlist
+import dev.anderson.rotina.policy.PolicyEngine
+import dev.anderson.rotina.policy.SnapshotStore
 
 class BlockAccessibilityService : AccessibilityService() {
     private var store: SnapshotStore? = null
@@ -71,6 +71,6 @@ class BlockAccessibilityService : AccessibilityService() {
     }
 
     companion object {
-        private const val TAG = "RitmoBlockService"
+        private const val TAG = "RotinaBlockService"
     }
 }

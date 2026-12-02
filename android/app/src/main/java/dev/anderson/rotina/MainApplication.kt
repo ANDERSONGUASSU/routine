@@ -1,4 +1,4 @@
-package dev.anderson.ritmo
+package dev.anderson.rotina
 
 import android.app.Application
 import com.facebook.react.PackageList

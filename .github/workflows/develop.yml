@@ -38,7 +38,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: steps.detect.outputs.ok == 'true'
         with:
-          name: ritmo-debug-${{ github.sha }}
+          name: rotina-debug-${{ github.sha }}
           path: android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
           if-no-files-found: warn

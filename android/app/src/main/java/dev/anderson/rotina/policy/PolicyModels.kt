@@ -1,4 +1,4 @@
-package dev.anderson.ritmo.policy
+package dev.anderson.rotina.policy
 
 data class RoutineInstance(
     val id: String,

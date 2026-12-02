@@ -18,14 +18,14 @@ app ──► features ──► domain
  └──────► native (wrapper tipado) ──► Kotlin
 ```
 
-| De | Pode importar | Proibido |
-|---|---|---|
-| `domain` | `core` | React, SQLite, Kotlin, `fetch`, `Date.now()` direto |
-| `data` | `domain`, `core`, `lib` | React, UI, features |
-| `features` | `domain`, `data`, `ui`, `core`, `lib` | outra feature (import direto) |
-| `ui` | `core`, `lib` | `data`, `domain`, features |
-| `native` | `core`, `lib` | `features`, `ui` |
-| `app` | tudo | — |
+| De         | Pode importar                         | Proibido                                            |
+| ---------- | ------------------------------------- | --------------------------------------------------- |
+| `domain`   | `core`                                | React, SQLite, Kotlin, `fetch`, `Date.now()` direto |
+| `data`     | `domain`, `core`, `lib`               | React, UI, features                                 |
+| `features` | `domain`, `data`, `ui`, `core`, `lib` | outra feature (import direto)                       |
+| `ui`       | `core`, `lib`                         | `data`, `domain`, features                          |
+| `native`   | `core`, `lib`                         | `features`, `ui`                                    |
+| `app`      | tudo                                  | —                                                   |
 
 - Feature só expõe o que está no `index.ts`. Import cruzado é sempre `features/x` (público).
 - Se duas features compartilham lógica, ela sobe para `domain/` ou `lib/`, nunca para uma terceira feature.
@@ -66,7 +66,7 @@ sem import de React Native, sem efeito colateral.
 ## Kotlin (borda nativa)
 
 ```
-android/.../ritmo/
+android/.../rotina/
   policy/         PolicySnapshot.kt · PolicyEngine.kt · WindowMatcher.kt · PackageMatcher.kt
   blocking/       BlockAccessibilityService.kt · OverlayController.kt · OverlayView.kt
   schedule/       BoundaryScheduler.kt · BoundaryAlarmReceiver.kt · BootReceiver.kt
