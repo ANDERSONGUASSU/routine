@@ -69,11 +69,11 @@ tela apagada (30 min / 12 h), reboot, split-screen e autostart após limpar rece
 - [ ] Reboot: reativar acessibilidade se necessário; serviço volta e snapshot demo é semeado.
 - [x] `am force-stop` no Rotina: **MIUI desativou a acessibilidade**; Instagram abriu sem overlay (fail-open). Correção/UX na Fase 4.
 - [ ] Reativar a acessibilidade após `force-stop` e confirmar que o overlay volta no MIUI.
-- [x] Launcher e Configurações nunca bloqueados no aparelho; SystemUI/discador/teclado cobertos pela allowlist e testes.
+- [x] Launcher e Configurações nunca bloqueados no aparelho; SystemUI/discador/teclado cobertos pela allowlist nativa (testes JUnit dedicados só para SystemUI/securitycenter).
 
 ## Limitações conhecidas
 
-- **Evento `Allow` de qualquer pacote:** hoje esconde o overlay mesmo com app bloqueado em foreground; corrigir na Fase 4.
+- **Evento `Allow` de pacote não transiente:** hoje esconde o overlay mesmo com app bloqueado em foreground; corrigir na Fase 4.
 - **`am force-stop` no MIUI 14:** desativa o serviço de acessibilidade; exigir reativação e auditoria na Fase 4.
 - **Split-screen/janelas flutuantes:** evento pode variar; validar no MIUI 14.
 - **Desativar acessibilidade:** usuário pode desligar o serviço; Fase 4 adicionará watchdog/UX de permissão.
