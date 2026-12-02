@@ -1,4 +1,4 @@
-package dev.anderson.ritmo.policy
+package dev.anderson.rotina.policy
 
 sealed class Decision {
     data object Allow : Decision()

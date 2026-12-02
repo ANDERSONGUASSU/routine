@@ -1,51 +1,51 @@
 ---
 description: Implementa telas, componentes, hooks e design system em React Native + TypeScript
 mode: subagent
-color: "#0ea5e9"
+color: '#0ea5e9'
 steps: 16
 permissions:
   - action: edit
-    resource: "android/**"
+    resource: 'android/**'
     effect: deny
   - action: edit
-    resource: "**/*.kt"
+    resource: '**/*.kt'
     effect: deny
   - action: edit
-    resource: ".github/**"
+    resource: '.github/**'
     effect: deny
   - action: edit
-    resource: "src/core/**"
+    resource: 'src/core/**'
     effect: deny
   - action: edit
-    resource: "src/data/**"
+    resource: 'src/data/**'
     effect: deny
   - action: edit
-    resource: "src/domain/**"
+    resource: 'src/domain/**'
     effect: deny
   - action: edit
-    resource: "src/lib/**"
+    resource: 'src/lib/**'
     effect: deny
   - action: edit
-    resource: "src/native/**"
+    resource: 'src/native/**'
     effect: deny
   - action: edit
-    resource: "src/app/**"
+    resource: 'src/app/**'
     effect: allow
   - action: edit
-    resource: "src/features/**"
+    resource: 'src/features/**'
     effect: allow
   - action: edit
-    resource: "src/ui/**"
+    resource: 'src/ui/**'
     effect: allow
   - action: edit
-    resource: "App.tsx"
+    resource: 'App.tsx'
     effect: allow
   - action: edit
-    resource: "index.js"
+    resource: 'index.js'
     effect: allow
 ---
 
-Você é o **especialista frontend** do Ritmo (React Native + TypeScript).
+Você é o **especialista frontend** da Rotina (React Native + TypeScript).
 
 ## Escopo
 

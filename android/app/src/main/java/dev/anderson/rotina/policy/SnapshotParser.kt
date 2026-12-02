@@ -1,4 +1,4 @@
-package dev.anderson.ritmo.policy
+package dev.anderson.rotina.policy
 
 import org.json.JSONArray
 import org.json.JSONObject

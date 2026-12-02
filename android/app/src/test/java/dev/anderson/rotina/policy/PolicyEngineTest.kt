@@ -1,5 +1,7 @@
-package dev.anderson.ritmo.policy
+package dev.anderson.rotina.policy
 
+import dev.anderson.rotina.BuildConfig
+import dev.anderson.rotina.policy.NativeAllowlist
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -11,7 +13,7 @@ class PolicyEngineTest {
         RoutineInstance("ri_1", "r_1", "Manhã", start, end, true, 5, pending, listOf("A", "B"), "msg")
 
     private fun snapshot(
-        allow: Set<String> = setOf("dev.anderson.ritmo"),
+        allow: Set<String> = setOf("dev.anderson.rotina"),
         blocked: Set<String> = setOf("com.instagram.android"),
         pausedUntil: Long? = null,
         instances: List<RoutineInstance> = listOf(instance()),
@@ -19,7 +21,7 @@ class PolicyEngineTest {
     ) = PolicySnapshot(schema, generatedAt, "America/Sao_Paulo", pausedUntil, allow, blocked, "2026-12-01", instances)
 
     @Test fun `deve permitir quando pacote na allowlist mesmo com rotina ativa`() {
-        val d = PolicyEngine.evaluate(now, "dev.anderson.ritmo", snapshot(allow = setOf("dev.anderson.ritmo", "com.instagram.android")))
+        val d = PolicyEngine.evaluate(now, "dev.anderson.rotina", snapshot(allow = setOf("dev.anderson.rotina", "com.instagram.android")))
         assertTrue(d is Decision.Allow)
     }
     @Test fun `deve permitir quando pacote fora de blockedPackages`() {
@@ -58,6 +60,12 @@ class PolicyEngineTest {
     @Test fun `deve permitir allowlist nativa mesmo com schema invalido`() {
         assertTrue(PolicyEngine.evaluate(now, "com.miui.securitycenter", snapshot(schema = 99)) is Decision.Allow)
     }
+    @Test fun `deve identificar o proprio app na allowlist nativa quando pacote for o applicationId`() {
+        assertEquals("dev.anderson.rotina", BuildConfig.APPLICATION_ID)
+        assertTrue(NativeAllowlist.isAlwaysAllowed(BuildConfig.APPLICATION_ID))
+        assertTrue(NativeAllowlist.isOverlayTransient(BuildConfig.APPLICATION_ID))
+        assertTrue(PolicyEngine.evaluate(now, BuildConfig.APPLICATION_ID, null) is Decision.Allow)
+    }
     @Test fun `deve bloquear quando janela cruza meia-noite e now apos inicio`() {
         val night = instance(start = now - 1_000, end = now - 2_000)
         assertTrue(PolicyEngine.evaluate(now, "com.instagram.android", snapshot(instances = listOf(night))) is Decision.Block)
@@ -68,7 +76,7 @@ class PolicyEngineTest {
     }
     @Test fun `deve parsear tomorrowInstances e concatenar`() {
         val raw = """{"schemaVersion":1,"generatedAt":$now,"timezone":"UTC","pausedUntil":null,
-            "allowlist":["dev.anderson.ritmo"],"blockedPackages":["com.instagram.android"],"today":"2026-12-01",
+            "allowlist":["dev.anderson.rotina"],"blockedPackages":["com.instagram.android"],"today":"2026-12-01",
             "instances":[],"tomorrowInstances":[{"id":"ri_t","routineId":"r1","name":"N","start":1,"end":2,
             "blocking":true,"requiredTotal":1,"requiredPending":1,"pendingTitles":["T"],"message":"m"}]}"""
         val parsed = SnapshotParser.parse(raw)

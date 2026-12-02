@@ -87,9 +87,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "dev.anderson.ritmo"
+    namespace "dev.anderson.rotina"
     defaultConfig {
-        applicationId "dev.anderson.ritmo"
+        applicationId "dev.anderson.rotina"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode vMajor * 10000 + vMinor * 100 + vPatch

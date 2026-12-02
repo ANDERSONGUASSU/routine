@@ -37,9 +37,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Preparar keystore
         run: |
-          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/ritmo-release.keystore"
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/rotina-release.keystore"
           {
-            echo "RELEASE_STORE_FILE=$RUNNER_TEMP/ritmo-release.keystore"
+            echo "RELEASE_STORE_FILE=$RUNNER_TEMP/rotina-release.keystore"
             echo "RELEASE_STORE_PASSWORD=$STORE_PASSWORD"
             echo "RELEASE_KEY_ALIAS=$KEY_ALIAS"
             echo "RELEASE_KEY_PASSWORD=$KEY_PASSWORD"

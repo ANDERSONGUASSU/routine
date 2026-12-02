@@ -1,4 +1,4 @@
-# Ritmo
+# Rotina
 
 App pessoal Android de rotina, tarefas e bloqueio inteligente de apps.
 Offline, single-user, sem backend, sem telemetria.

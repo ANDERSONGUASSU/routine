@@ -1,4 +1,4 @@
-# AGENTS.md — Regras do projeto Ritmo
+# AGENTS.md — Regras do projeto Rotina
 
 Aplicativo pessoal Android de rotina, tarefas e bloqueio inteligente de apps.
 Offline, single-user, sem backend remoto. Requisitos: `project.md`. Execução: `PLAN.md`.

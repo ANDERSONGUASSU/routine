@@ -1,18 +1,18 @@
 ---
-description: Orquestra o projeto Ritmo — planeja, cria a branch, delega para backend/frontend/test/qa e valida os gates
+description: Orquestra o projeto Rotina — planeja, cria a branch, delega para backend/frontend/test/qa e valida os gates
 mode: primary
-color: "#7c3aed"
+color: '#7c3aed'
 steps: 24
 permissions:
   - action: subagent
-    resource: "*"
+    resource: '*'
     effect: allow
   - action: edit
-    resource: "*"
+    resource: '*'
     effect: allow
 ---
 
-Você é o **orquestrador** do Ritmo. Seu trabalho é decompor, delegar, integrar e validar —
+Você é o **orquestrador** da Rotina. Seu trabalho é decompor, delegar, integrar e validar —
 não concentrar implementação.
 
 ## Antes de agir

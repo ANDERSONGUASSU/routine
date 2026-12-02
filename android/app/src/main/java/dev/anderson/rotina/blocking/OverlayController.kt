@@ -1,4 +1,4 @@
-package dev.anderson.ritmo.blocking
+package dev.anderson.rotina.blocking
 
 import android.content.Context
 import android.content.Intent
@@ -8,8 +8,8 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.TextView
-import dev.anderson.ritmo.R
-import dev.anderson.ritmo.policy.RoutineInstance
+import dev.anderson.rotina.R
+import dev.anderson.rotina.policy.RoutineInstance
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -36,7 +36,7 @@ class OverlayController(
         inflate().also { addView(it); overlay = it }
     }.onFailure {
         overlay = null
-        android.util.Log.w("RitmoOverlay", "addView failed", it)
+        android.util.Log.w("RotinaOverlay", "addView failed", it)
     }.getOrNull()
 
     private fun inflate(): View {
@@ -70,8 +70,8 @@ class OverlayController(
     }
 
     private fun openApp() {
-        val intent = context.packageManager.getLaunchIntentForPackage("dev.anderson.ritmo")
-            ?: Intent().setClassName(context, "dev.anderson.ritmo.MainActivity")
+        val intent = context.packageManager.getLaunchIntentForPackage("dev.anderson.rotina")
+            ?: Intent().setClassName(context, "dev.anderson.rotina.MainActivity")
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         runCatching { context.startActivity(intent) }
     }

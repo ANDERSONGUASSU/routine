@@ -6,8 +6,8 @@ decidindo bloqueio a partir de `filesDir/policy_snapshot.json`, sem depender do 
 ## Como habilitar no MIUI (Poco M3 / MIUI 14 / Android 12)
 
 1. Instale o APK debug: `make android` ou `adb install -r android/app/build/outputs/apk/debug/app-debug.apk`.
-2. Abra **Configurações > Acessibilidade > Aplicativos baixados > Ritmo** e ative o serviço.
-3. No MIUI, confirme também: **Configurações > Apps > Gerenciar apps > Ritmo > Autostart** (ligado)
+2. Abra **Configurações > Acessibilidade > Aplicativos baixados > Rotina** e ative o serviço.
+3. No MIUI, confirme também: **Configurações > Apps > Gerenciar apps > Rotina > Autostart** (ligado)
    e **Economia de bateria > Sem restrições**.
 4. Se o MIUI bloquear a tela de acessibilidade, use "Configurações restritas" no menu do app em Ajustes.
 
@@ -22,17 +22,17 @@ e define 2 tarefas pendentes na rotina "Manhã". Em release não há seed: snaps
 ```bash
 # Verificar serviço de acessibilidade ativo
 adb shell settings get secure enabled_accessibility_services
-adb shell dumpsys accessibility | grep -A5 Ritmo
+adb shell dumpsys accessibility | grep -A5 dev.anderson.rotina
 
 # Disparar abertura de app bloqueado
 adb shell monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1
 adb shell monkey -p com.google.android.youtube -c android.intent.category.LAUNCHER 1
 
 # Forçar parada (testar fail-open/reconcile futuro)
-adb shell am force-stop dev.anderson.ritmo
+adb shell am force-stop dev.anderson.rotina
 
 # Inspecionar snapshot no aparelho (debug)
-adb shell run-as dev.anderson.ritmo cat files/policy_snapshot.json
+adb shell run-as dev.anderson.rotina cat files/policy_snapshot.json
 ```
 
 ## Resultados da validação (2026-12-02)
@@ -41,7 +41,7 @@ Validado no Poco M3 (MIUI 14 / Android 12), com o serviço habilitado e bound
 (`TYPE_WINDOW_STATE_CHANGED|TYPE_WINDOWS_CHANGED`):
 
 - **Instagram** (`com.instagram.android`) → `Block`; overlay `TYPE_ACCESSIBILITY_OVERLAY` em foco
-  (`Window{... dev.anderson.ritmo}`) e **persistente** (verificado em t+1/4/10 s).
+  (`Window{... dev.anderson.rotina}`) e **persistente** (verificado em t+1/4/10 s).
 - **YouTube** (`com.google.android.youtube`) → `Block`.
 - **Launcher** (`com.mi.android.globallauncher`) e **Configurações** (`com.android.settings`) → `Allow`;
   overlay some corretamente.
@@ -55,10 +55,10 @@ tela apagada (30 min / 12 h), reboot, split-screen e autostart após limpar rece
 ## Checklist manual
 
 - [x] Instagram e YouTube: overlay cobre; launcher e Configurações: sem overlay (WhatsApp/Chrome pendentes).
-- [ ] Botão "Voltar" leva ao launcher; "Abrir Ritmo" abre o app (BACK não injetável via adb — testar manualmente).
+- [ ] Botão "Voltar" leva ao launcher; "Abrir Rotina" abre o app (BACK não injetável via adb — testar manualmente).
 - [ ] Tela apagada por 30 min e reabrir app bloqueado: estado correto.
 - [ ] Reboot: reativar acessibilidade se necessário; serviço volta e snapshot demo é semeado.
-- [ ] `am force-stop` no Ritmo: serviço de acessibilidade permanece; decisão segue pelo snapshot.
+- [ ] `am force-stop` no Rotina: serviço de acessibilidade permanece; decisão segue pelo snapshot.
 - [x] Launcher e Configurações nunca bloqueados no aparelho; SystemUI/discador/teclado cobertos pela allowlist e testes.
 
 ## Limitações conhecidas

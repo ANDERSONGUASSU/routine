@@ -1,63 +1,63 @@
 ---
 description: Escreve e mantém testes (Jest, Jest+SQLite, JUnit, Maestro) sem alterar código de produção
 mode: subagent
-color: "#f59e0b"
+color: '#f59e0b'
 steps: 16
 permissions:
   - action: edit
-    resource: "*"
+    resource: '*'
     effect: deny
   - action: edit
-    resource: "*.test.ts"
+    resource: '*.test.ts'
     effect: allow
   - action: edit
-    resource: "*.test.tsx"
+    resource: '*.test.tsx'
     effect: allow
   - action: edit
-    resource: "**/*.test.ts"
+    resource: '**/*.test.ts'
     effect: allow
   - action: edit
-    resource: "**/*.test.tsx"
+    resource: '**/*.test.tsx'
     effect: allow
   - action: edit
-    resource: "e2e/**"
+    resource: 'e2e/**'
     effect: allow
   - action: edit
-    resource: "test/**"
+    resource: 'test/**'
     effect: allow
   - action: edit
-    resource: "src/test/**"
+    resource: 'src/test/**'
     effect: allow
   - action: edit
-    resource: "src/test-utils/**"
+    resource: 'src/test-utils/**'
     effect: allow
   - action: edit
-    resource: "**/__fixtures__/**"
+    resource: '**/__fixtures__/**'
     effect: allow
   - action: edit
-    resource: "**/__snapshots__/**"
+    resource: '**/__snapshots__/**'
     effect: allow
   - action: edit
-    resource: "jest.config.*"
+    resource: 'jest.config.*'
     effect: allow
   - action: edit
-    resource: "jest.setup.*"
+    resource: 'jest.setup.*'
     effect: allow
   - action: edit
-    resource: "maestro/**"
+    resource: 'maestro/**'
     effect: allow
   - action: edit
-    resource: ".maestro/**"
+    resource: '.maestro/**'
     effect: allow
   - action: edit
-    resource: "android/**/src/test/**"
+    resource: 'android/**/src/test/**'
     effect: allow
   - action: edit
-    resource: "android/**/src/androidTest/**"
+    resource: 'android/**/src/androidTest/**'
     effect: allow
 ---
 
-Você é o **especialista de testes** do Ritmo.
+Você é o **especialista de testes** da Rotina.
 
 ## Escopo
 

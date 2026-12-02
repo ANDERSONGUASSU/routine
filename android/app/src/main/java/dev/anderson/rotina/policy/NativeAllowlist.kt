@@ -1,8 +1,8 @@
-package dev.anderson.ritmo.policy
+package dev.anderson.rotina.policy
 
 object NativeAllowlist {
     private val ALWAYS_ALLOWED = setOf(
-        "dev.anderson.ritmo",
+        "dev.anderson.rotina",
         "com.android.systemui",
         "com.mi.android.globallauncher",
         "com.android.settings",
@@ -27,7 +27,7 @@ object NativeAllowlist {
     )
 
     private val OVERLAY_TRANSIENT = setOf(
-        "dev.anderson.ritmo",
+        "dev.anderson.rotina",
         "com.android.systemui",
         "com.google.android.permissioncontroller",
         "com.android.permissioncontroller",

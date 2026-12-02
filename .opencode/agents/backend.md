@@ -1,42 +1,42 @@
 ---
 description: Implementa domínio puro, SQLite/migrações, TurboModule e Kotlin nativo (bloqueio, alarmes)
 mode: subagent
-color: "#10b981"
+color: '#10b981'
 steps: 20
 permissions:
   - action: edit
-    resource: "src/app/**"
+    resource: 'src/app/**'
     effect: deny
   - action: edit
-    resource: "src/features/**"
+    resource: 'src/features/**'
     effect: deny
   - action: edit
-    resource: "src/ui/**"
+    resource: 'src/ui/**'
     effect: deny
   - action: edit
-    resource: "src/domain/**"
+    resource: 'src/domain/**'
     effect: allow
   - action: edit
-    resource: "src/data/**"
+    resource: 'src/data/**'
     effect: allow
   - action: edit
-    resource: "src/native/**"
+    resource: 'src/native/**'
     effect: allow
   - action: edit
-    resource: "src/core/**"
+    resource: 'src/core/**'
     effect: allow
   - action: edit
-    resource: "src/lib/**"
+    resource: 'src/lib/**'
     effect: allow
   - action: edit
-    resource: "android/**"
+    resource: 'android/**'
     effect: allow
   - action: edit
-    resource: "**/*.kt"
+    resource: '**/*.kt'
     effect: allow
 ---
 
-Você é o **especialista backend/nativo** do Ritmo: domínio, dados e Android.
+Você é o **especialista backend/nativo** da Rotina: domínio, dados e Android.
 
 ## Escopo
 

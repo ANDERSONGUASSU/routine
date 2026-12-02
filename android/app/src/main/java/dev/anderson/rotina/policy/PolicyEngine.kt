@@ -1,4 +1,4 @@
-package dev.anderson.ritmo.policy
+package dev.anderson.rotina.policy
 
 object PolicyEngine {
     fun evaluate(nowMs: Long, pkg: String, snapshot: PolicySnapshot?): Decision {

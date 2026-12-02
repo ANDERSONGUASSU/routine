@@ -1,4 +1,4 @@
-package dev.anderson.ritmo.policy
+package dev.anderson.rotina.policy
 
 import org.json.JSONArray
 import org.json.JSONObject
@@ -37,7 +37,7 @@ object DemoSnapshotFactory {
     )
 
     private val ALLOWLIST = listOf(
-        "dev.anderson.ritmo",
+        "dev.anderson.rotina",
         "com.android.systemui",
         "com.mi.android.globallauncher",
         "com.android.settings",
