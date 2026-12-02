@@ -35,14 +35,31 @@ adb shell am force-stop dev.anderson.ritmo
 adb shell run-as dev.anderson.ritmo cat files/policy_snapshot.json
 ```
 
+## Resultados da validação (2026-12-02)
+
+Validado no Poco M3 (MIUI 14 / Android 12), com o serviço habilitado e bound
+(`TYPE_WINDOW_STATE_CHANGED|TYPE_WINDOWS_CHANGED`):
+
+- **Instagram** (`com.instagram.android`) → `Block`; overlay `TYPE_ACCESSIBILITY_OVERLAY` em foco
+  (`Window{... dev.anderson.ritmo}`) e **persistente** (verificado em t+1/4/10 s).
+- **YouTube** (`com.google.android.youtube`) → `Block`.
+- **Launcher** (`com.mi.android.globallauncher`) e **Configurações** (`com.android.settings`) → `Allow`;
+  overlay some corretamente.
+- Janelas de sistema (`com.miui.securitycenter`, telecom, discador) tratadas como **transitórias**:
+  não derrubam o overlay.
+- Gates: 15 testes JUnit, `assembleDebug`, `npm run ci` e `check-file-size` verdes (PR #2, `d9e2d40`).
+
+**Ainda pendente:** teclado/IME real, botão BACK físico (`adb input` falha por falta de `INJECT_EVENTS`),
+tela apagada (30 min / 12 h), reboot, split-screen e autostart após limpar recentes.
+
 ## Checklist manual
 
-- [ ] Abrir 5 apps da lista (Instagram, YouTube, WhatsApp, Chrome, outro): overlay cobre os 3 bloqueados.
-- [ ] Botão "Voltar" leva ao launcher; "Abrir Ritmo" abre o app.
+- [x] Instagram e YouTube: overlay cobre; launcher e Configurações: sem overlay (WhatsApp/Chrome pendentes).
+- [ ] Botão "Voltar" leva ao launcher; "Abrir Ritmo" abre o app (BACK não injetável via adb — testar manualmente).
 - [ ] Tela apagada por 30 min e reabrir app bloqueado: estado correto.
 - [ ] Reboot: reativar acessibilidade se necessário; serviço volta e snapshot demo é semeado.
 - [ ] `am force-stop` no Ritmo: serviço de acessibilidade permanece; decisão segue pelo snapshot.
-- [ ] Verificar que launcher, SystemUI, Configurações, discador e teclado nunca são bloqueados.
+- [x] Launcher e Configurações nunca bloqueados no aparelho; SystemUI/discador/teclado cobertos pela allowlist e testes.
 
 ## Limitações conhecidas
 

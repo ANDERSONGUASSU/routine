@@ -818,7 +818,7 @@ Automação do bloqueio (script adb): abrir pacote com `adb shell monkey -p <pkg
 
 ## 9. Roadmap por fases
 
-### Fase 0 — Spike do bloqueador (1,5 semana) ⚠️ decisão go/no-go
+### Fase 0 — Spike do bloqueador (1,5 semana) 🟡 em andamento — `Block` comprovado no aparelho
 | # | Tarefa | Entregável |
 |---|---|---|
 | 0.1 | Criar RN bare + Kotlin hello world | app roda no aparelho |
@@ -829,6 +829,15 @@ Automação do bloqueio (script adb): abrir pacote com `adb shell monkey -p <pkg
 | 0.6 | Decidir fallback (overlay vs Activity), confirmar `minSdk`, `targetSdk` e `applicationId` | ADR-07 atualizado |
 
 **Go/no-go:** se o overlay não cobrir o app de forma estável no MIUI, reavaliar escopo (Shizuku/Device Owner) antes de seguir.
+
+**Status (2026-12-02) — go parcial, sem mudança de escopo:**
+- ✅ 0.1 App RN bare rodando no Poco M3 (`dev.anderson.ritmo`).
+- ✅ 0.2 `BlockAccessibilityService` decidindo pelo pacote em foreground (Instagram/YouTube → `Block`; launcher/Configurações → `Allow`).
+- ✅ 0.3 Overlay `TYPE_ACCESSIBILITY_OVERLAY` cobrindo Instagram/YouTube, persistente (BACK consumido pelo código; teste manual pendente).
+- ✅ Snapshot JSON em disco (seed demo em debug), `PolicyEngine` puro com fail-open e allowlist nativa; **15 testes JUnit**; CI verde (PR #2, `d9e2d40`).
+- ⏳ 0.4 **Pendente:** tela apagada, reboot, autostart/bateria/recentes do MIUI e split-screen.
+- ⏳ 0.5 **Pendente:** resistência de 12 h com tela apagada.
+- 🟡 0.6 Overlay confirmado viável (sem fallback Activity por ora); resta decidir `minSdk` (ver §13.2).
 
 ### Fase 1 — Fundação (2 semanas)
 - Estrutura de pastas, TS strict, ESLint/Prettier, husky/lefthook.
@@ -925,6 +934,8 @@ Automação do bloqueio (script adb): abrir pacote com `adb shell monkey -p <pkg
 ---
 
 ## 12. Próximos 7 dias (ação)
+
+> **Atualização 2026-12-02:** itens 1–4 e 8 concluídos (scaffold e spike de bloqueio mergeados em `develop` — PRs #1 e #2); item 5 **parcial** (overlay cobre Instagram/YouTube; latência não medida); 6–7 **pendentes** (resistência/MIUI: tela apagada, reboot, autostart, 12 h) — ver status da Fase 0 em §9.
 
 1. **Ambiente confirmado** via `adb`: Poco M3, Android 12/MIUI 14, 4 GB, patch 2023-03. Sem root; sideload via `adb`.
 2. **Base de engenharia criada neste commit**: `AGENTS.md`, `docs/rules/*`, agentes/commands do OpenCode, GitFlow, CI/CD, limite de 100 linhas.
