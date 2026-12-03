@@ -52,3 +52,6 @@ Thumbs.db
 *.log
 /tmp/
 artifacts/
+
+# Rascunho local de status/execução
+problem.md

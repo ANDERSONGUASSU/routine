@@ -881,6 +881,18 @@ Automação do bloqueio (script adb): abrir pacote com `adb shell monkey -p <pkg
 - Dashboard com dados reais do banco (ainda sem editor completo).
 - CI com jobs 1–4 verdes.
 
+**Status (2026-12-02) — concluída na branch `feature/foundation`:**
+
+- ✅ Estrutura `core`/`domain`/`data`/`features`/`ui`/`app`, TS strict, ESLint sem errors, `scripts/check-file-size.sh` OK.
+- ✅ Tema/tokens, 11 componentes base, navegação com 5 tabs (`RootNavigator`), splash + erro de boot.
+- ✅ SQLite (`op-sqlite`), migrações 001–003 idempotentes por `PRAGMA user_version`, repositórios, seed de dev.
+- ✅ `reconcile(now, deps)` puro (catch-up por `local_date`), Zustand (`dashboard.store`), eventos de reconciliação.
+- ✅ Dashboard com dados reais (rotina atual/próxima, progresso, tarefas) e telas placeholder das demais tabs.
+- ✅ Testes: 15 suítes / 82 testes (domínio 100% de cobertura; dados com `better-sqlite3` em memória; App/splash).
+- ✅ Gates: `npm run ci` verde (size + lint + typecheck + test --coverage).
+- ⏳ **Follow-ups para a Fase 2:** reconciliar ao voltar do background (`AppState` → `reconcile` + bump, sem timer); ligar `deriveRoutineState` na UI; `ON CONFLICT` de `upsertInstance` não deve sobrescrever `state`; `index.ts` público por feature; remover dependências ainda não importadas (mmkv, bottom-sheet, flash-list, gifted-charts, reorderable-list, bootsplash, datetimepicker, react-hook-form, zod) ou justificá-las por fase.
+- ⚠️ Build Android local: `assembleDebug` exige um JDK completo no toolchain (JRE `java-21-openjdk-amd64` do sistema não tem `javac`); usar `JAVA_HOME` apontando para o Temurin 21. Ajustar a máquina/CI, não o repositório.
+
 ### Fase 2 — Rotinas, tarefas, recorrência (3,5 semanas)
 
 - CRUD de rotinas (3 padrão: `Manhã`, `Tarde`, `Noite`) + **preset opcional** `Sono 22:00–05:30` + horários + ativar/desativar.
