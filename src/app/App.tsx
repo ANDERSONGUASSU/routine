@@ -1,70 +1,37 @@
-import {
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-  useColorScheme,
-} from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { colors, radius, spacing } from '../ui/tokens';
+import { NavigationContainer } from '@react-navigation/native';
+import { StatusBar } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useDashboardStore } from '../features/dashboard/state/dashboard.store';
+import { useAppTheme } from '../ui/theme';
+import { useBoot } from './hooks/useBoot';
+import { createNavigationTheme } from './navigation/navigation-theme';
+import { RootNavigator } from './navigation/RootNavigator';
+import { BootErrorScreen } from './splash/BootErrorScreen';
+import { SplashScreen } from './splash/SplashScreen';
 
 export function App() {
-  const dark = useColorScheme() === 'dark';
+  const theme = useAppTheme();
+  const { retry } = useBoot();
+  const status = useDashboardStore(state => state.status);
+  const error = useDashboardStore(state => state.error);
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={dark ? 'light-content' : 'dark-content'} />
-      <SafeAreaView style={[styles.screen, dark ? styles.dark : styles.light]}>
-        <View style={[styles.card, dark ? styles.cardDark : styles.cardLight]}>
-          <Text
-            style={[styles.title, dark ? styles.textDark : styles.textLight]}
-          >
-            Rotina
-          </Text>
-          <Text
-            style={[
-              styles.subtitle,
-              dark ? styles.mutedDark : styles.mutedLight,
-            ]}
-          >
-            Rotina, tarefas e bloqueio de apps.
-          </Text>
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>Fase 0 · scaffold</Text>
-          </View>
-          <Text
-            style={[styles.hint, dark ? styles.mutedDark : styles.mutedLight]}
-          >
-            O motor de rotina e o bloqueio nativo entram na próxima etapa.
-          </Text>
-        </View>
-      </SafeAreaView>
+      <StatusBar barStyle={theme.dark ? 'light-content' : 'dark-content'} />
+      {status === 'booting' ? <SplashScreen /> : null}
+      {status === 'error' ? (
+        <BootErrorScreen
+          message={error ?? 'Erro inesperado.'}
+          onRetry={retry}
+        />
+      ) : null}
+      {status === 'ready' ? (
+        <NavigationContainer theme={createNavigationTheme(theme)}>
+          <RootNavigator />
+        </NavigationContainer>
+      ) : null}
     </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, justifyContent: 'center', padding: spacing.lg },
-  light: { backgroundColor: colors.background },
-  dark: { backgroundColor: colors.darkBackground },
-  card: { borderRadius: radius.lg, padding: spacing.xl, gap: spacing.md },
-  cardLight: { backgroundColor: colors.surface },
-  cardDark: { backgroundColor: colors.darkSurface },
-  title: { fontSize: 40, fontWeight: '700', letterSpacing: -1 },
-  textLight: { color: colors.text },
-  textDark: { color: colors.darkText },
-  subtitle: { fontSize: 18, lineHeight: 26 },
-  mutedLight: { color: colors.muted },
-  mutedDark: { color: colors.darkMuted },
-  badge: {
-    alignSelf: 'flex-start',
-    backgroundColor: colors.accent,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xs,
-  },
-  badgeText: { color: '#ffffff', fontSize: 12, fontWeight: '600' },
-  hint: { fontSize: 14, lineHeight: 20 },
-});
 
 export default App;
