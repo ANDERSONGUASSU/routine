@@ -7,16 +7,21 @@ import {
   Settings,
 } from 'lucide-react-native';
 import { DashboardScreen } from '../../features/dashboard/screens/DashboardScreen';
+import { useDashboardStore } from '../../features/dashboard/state/dashboard.store';
 import { ListsScreen } from '../../features/lists/screens/ListsScreen';
 import { RoutinesScreen } from '../../features/routines/screens/RoutinesScreen';
 import { SettingsScreen } from '../../features/settings/screens/SettingsScreen';
 import { StatsScreen } from '../../features/stats/screens/StatsScreen';
 import { useAppTheme } from '../../ui/theme';
+import { useAppReconcile } from './use-app-reconcile';
 
 const Tab = createBottomTabNavigator();
 
 export function RootNavigator() {
   const theme = useAppTheme();
+  const layer = useDashboardStore(state => state.layer);
+  const bump = useDashboardStore(state => state.bump);
+  useAppReconcile(layer, bump);
   return (
     <Tab.Navigator
       screenOptions={{
@@ -40,14 +45,15 @@ export function RootNavigator() {
       />
       <Tab.Screen
         name="Routines"
-        component={RoutinesScreen}
         options={{
           title: 'Rotinas',
           tabBarIcon: ({ color, size }) => (
             <CalendarDays color={color} size={size} />
           ),
         }}
-      />
+      >
+        {() => <RoutinesScreen layer={layer} onChanged={bump} />}
+      </Tab.Screen>
       <Tab.Screen
         name="Lists"
         component={ListsScreen}

@@ -14,6 +14,7 @@ export interface RoutinesRepository {
   getRoutine(id: string): Promise<Routine | null>;
   insertRoutine(routine: Routine): Promise<void>;
   updateRoutine(routine: Routine): Promise<void>;
+  deleteRoutine(id: string, now: number): Promise<void>;
 }
 
 export function createRoutinesRepository(db: SqlExecutor): RoutinesRepository {
@@ -50,6 +51,13 @@ export function createRoutinesRepository(db: SqlExecutor): RoutinesRepository {
            deleted_at = ?
          WHERE id = ?;`,
         routineUpdateValues(routine),
+      );
+    },
+
+    async deleteRoutine(id: string, now: number): Promise<void> {
+      await db.execute(
+        `UPDATE routines SET deleted_at = ?, updated_at = ? WHERE id = ?;`,
+        [now, now, id],
       );
     },
   };

@@ -1,0 +1,10 @@
+appId: dev.anderson.rotina
+---
+- launchApp
+- tapOn: 'Listas'
+- assertVisible: 'Nenhuma lista'
+- tapOn: 'Criar lista'
+- tapOn: 'Nome da lista'
+- inputText: 'Projeto'
+- tapOn: 'Salvar'
+- assertVisible: 'Projeto'

@@ -27,12 +27,17 @@ import {
   createTasksRepository,
   type TasksRepository,
 } from './tasks/tasks.repository';
+import {
+  createTaskItemsRepository,
+  type TaskItemsRepository,
+} from './tasks/task-items.repository';
 
 export interface Repositories {
   settings: SettingsRepository;
   routines: RoutinesRepository;
   instances: InstancesRepository;
   tasks: TasksRepository;
+  taskItems: TaskItemsRepository;
   occurrences: OccurrencesRepository;
   lists: ListsRepository;
   blockedApps: BlockedAppsRepository;
@@ -44,6 +49,7 @@ export function createRepositories(db: SqlExecutor): Repositories {
     routines: createRoutinesRepository(db),
     instances: createInstancesRepository(db),
     tasks: createTasksRepository(db),
+    taskItems: createTaskItemsRepository(db),
     occurrences: createOccurrencesRepository(db),
     lists: createListsRepository(db),
     blockedApps: createBlockedAppsRepository(db),

@@ -8,6 +8,8 @@ const COLUMNS =
 export interface ListsRepository {
   listLists(): Promise<TaskList[]>;
   insertList(list: TaskList): Promise<void>;
+  updateList(list: TaskList): Promise<void>;
+  deleteList(id: string, now: number): Promise<void>;
 }
 
 export function createListsRepository(db: SqlExecutor): ListsRepository {
@@ -25,6 +27,29 @@ export function createListsRepository(db: SqlExecutor): ListsRepository {
         `INSERT INTO task_lists (${COLUMNS})
          VALUES (?, ?, ?, ?, ?, ?, ?, ?);`,
         listValues(list),
+      );
+    },
+
+    async updateList(list: TaskList): Promise<void> {
+      await db.execute(
+        `UPDATE task_lists SET name = ?, color = ?, icon = ?, position = ?,
+         updated_at = ?, deleted_at = ? WHERE id = ?;`,
+        [
+          list.name,
+          list.color,
+          list.icon,
+          list.position,
+          list.updatedAt,
+          list.deletedAt,
+          list.id,
+        ],
+      );
+    },
+
+    async deleteList(id: string, now: number): Promise<void> {
+      await db.execute(
+        `UPDATE task_lists SET deleted_at = ?, updated_at = ? WHERE id = ?;`,
+        [now, now, id],
       );
     },
   };
