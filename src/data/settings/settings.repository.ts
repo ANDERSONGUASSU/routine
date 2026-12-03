@@ -2,12 +2,16 @@ import type { SqlExecutor } from '../sqlite/driver';
 import { textValue } from '../sqlite/values';
 
 const LAST_RECONCILED_DATE = 'last_reconciled_date';
+const MAX_CARRY_DAYS = 'max_carry_days';
+const DEFAULT_MAX_CARRY_DAYS = 7;
 
 export interface SettingsRepository {
   get(key: string, fallback?: string | null): Promise<string | null>;
   set(key: string, value: string, now: number): Promise<void>;
   getLastReconciledDate(): Promise<string | null>;
   setLastReconciledDate(date: string, now: number): Promise<void>;
+  getMaxCarryDays(): Promise<number>;
+  setMaxCarryDays(days: number, now: number): Promise<void>;
 }
 
 export function createSettingsRepository(db: SqlExecutor): SettingsRepository {
@@ -40,5 +44,23 @@ export function createSettingsRepository(db: SqlExecutor): SettingsRepository {
     getLastReconciledDate: () => get(LAST_RECONCILED_DATE, null),
     setLastReconciledDate: (date: string, now: number) =>
       set(LAST_RECONCILED_DATE, date, now),
+
+    async getMaxCarryDays(): Promise<number> {
+      const raw = await get(MAX_CARRY_DAYS, null);
+      if (raw === null || raw.trim() === '') {
+        return DEFAULT_MAX_CARRY_DAYS;
+      }
+      const parsed = Number(raw);
+      return Number.isInteger(parsed) && parsed >= 0
+        ? parsed
+        : DEFAULT_MAX_CARRY_DAYS;
+    },
+
+    async setMaxCarryDays(days: number, now: number): Promise<void> {
+      const normalized = Number.isFinite(days)
+        ? Math.max(0, Math.trunc(days))
+        : 0;
+      await set(MAX_CARRY_DAYS, String(normalized), now);
+    },
   };
 }

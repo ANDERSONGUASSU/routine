@@ -18,6 +18,23 @@ describe('lists repository', () => {
     expect(await repos.lists.listLists()).toEqual([list]);
     await driver.close();
   });
+
+  it('deve atualizar, reordenar e excluir uma lista', async () => {
+    const { driver, repos } = await setup();
+    const first = makeList({ id: 'list-1', name: 'Inbox' });
+    const second = makeList({ id: 'list-2', name: 'Casa', position: 10 });
+    await repos.lists.insertList(first);
+    await repos.lists.insertList(second);
+    await repos.lists.updateList({
+      ...first,
+      name: 'Atualizada',
+      position: 20,
+    });
+    await repos.lists.deleteList(second.id, 200);
+    const lists = await repos.lists.listLists();
+    expect(lists.map(list => list.name)).toEqual(['Atualizada']);
+    await driver.close();
+  });
 });
 
 describe('blocked apps repository', () => {

@@ -4,6 +4,7 @@ import {
   toLocalDate,
 } from '../../core/dates';
 import type { RoutineInstance, RoutineInstanceState } from './types';
+import { pickNextRoutine } from './next-instance';
 import { persistedStateFor } from './state';
 
 export interface ReconcileDeps {
@@ -16,6 +17,10 @@ export interface ReconcileDeps {
     id: string,
     state: RoutineInstanceState,
     now: number,
+  ): Promise<void>;
+  closeInstance?(
+    instance: RoutineInstance,
+    nextInstance: RoutineInstance | null,
   ): Promise<void>;
   onReconciled?(info: { at: number; today: string }): void;
 }
@@ -36,6 +41,15 @@ async function reconcileDay(
       persisted: instance.state,
     });
     if (next !== instance.state) {
+      if (
+        next === 'closed_pending' &&
+        (instance.state === 'waiting' || instance.state === 'running')
+      ) {
+        await deps.closeInstance?.(
+          instance,
+          pickNextRoutine(instances, instance),
+        );
+      }
       await deps.saveInstanceState(instance.id, next, now);
     }
   }

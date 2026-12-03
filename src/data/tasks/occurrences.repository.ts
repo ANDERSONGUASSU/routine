@@ -5,6 +5,10 @@ import type {
 import type { SqlExecutor } from '../sqlite/driver';
 import { integerValue } from '../sqlite/values';
 import {
+  createOccurrenceExtras,
+  type OccurrenceExtrasRepository,
+} from './occurrences.extras';
+import {
   occurrenceValues,
   rowToOccurrenceWithTask,
   type TaskOccurrenceWithTask,
@@ -13,7 +17,7 @@ import {
 const COLUMNS =
   'id, task_id, routine_instance_id, scheduled_date, origin_date, kind, scheduled_at, status, completed_at, carried_from_id, transferred_to_id, transferred_from_id, notes, created_at, updated_at';
 
-export interface OccurrencesRepository {
+export interface OccurrencesRepository extends OccurrenceExtrasRepository {
   insertOccurrence(occurrence: TaskOccurrence): Promise<void>;
   listByInstance(instanceId: string): Promise<TaskOccurrenceWithTask[]>;
   countRequiredPending(instanceId: string): Promise<number>;
@@ -49,6 +53,8 @@ export function createOccurrencesRepository(
   db: SqlExecutor,
 ): OccurrencesRepository {
   return {
+    ...createOccurrenceExtras(db),
+
     async insertOccurrence(occurrence: TaskOccurrence): Promise<void> {
       await db.execute(
         `INSERT OR IGNORE INTO task_occurrences (${COLUMNS})

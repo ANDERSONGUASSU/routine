@@ -5,9 +5,9 @@ import { AppText } from '../../../ui/components/AppText';
 import { Badge } from '../../../ui/components/Badge';
 import { Card } from '../../../ui/components/Card';
 import { ProgressRing } from '../../../ui/components/ProgressRing';
-import { TaskRow } from '../../../ui/components/TaskRow';
 import { useAppTheme } from '../../../ui/theme';
 import { routineWindow } from '../lib/format';
+import { RoutineTaskList } from './RoutineTaskList';
 
 export interface CurrentRoutineCardProps {
   routine: Routine;
@@ -15,6 +15,8 @@ export interface CurrentRoutineCardProps {
   totalRequired: number;
   pendingRequired: number;
   rate: number;
+  onToggleTask(occurrence: TaskOccurrenceWithTask): void;
+  onTaskActions(occurrence: TaskOccurrenceWithTask): void;
 }
 
 export function CurrentRoutineCard({
@@ -23,6 +25,8 @@ export function CurrentRoutineCard({
   totalRequired,
   pendingRequired,
   rate,
+  onToggleTask,
+  onTaskActions,
 }: CurrentRoutineCardProps) {
   const theme = useAppTheme();
   const done = Math.max(0, totalRequired - pendingRequired);
@@ -80,16 +84,14 @@ export function CurrentRoutineCard({
         </View>
       </View>
 
-      <View>
-        {tasks.map(task => (
-          <TaskRow
-            key={task.id}
-            title={task.title}
-            required={task.isRequired}
-            done={task.status === 'done'}
-          />
-        ))}
-      </View>
+      <RoutineTaskList
+        tasks={tasks}
+        onToggleTask={onToggleTask}
+        onTaskActions={onTaskActions}
+      />
+      <AppText variant="caption" muted>
+        Toque para concluir · segure para transferir
+      </AppText>
     </Card>
   );
 }

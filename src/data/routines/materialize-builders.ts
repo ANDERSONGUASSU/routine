@@ -1,8 +1,5 @@
-import {
-  addLocalDays,
-  compareLocalDates,
-  startOfLocalDate,
-} from '../../core/dates';
+import { addLocalDays, startOfLocalDate } from '../../core/dates';
+import { occursOn, parseRrule } from '../../domain/recurrence/rrule';
 import type { IdGenerator } from '../../core/ids';
 import type {
   Routine,
@@ -43,10 +40,11 @@ export function isDue(task: Task, day: string): boolean {
   if (task.rrule === null) {
     return task.dtstart === day;
   }
-  if (!task.rrule.includes('FREQ=DAILY')) {
+  const parsed = parseRrule(task.rrule);
+  if (!parsed.ok) {
     return false;
   }
-  return compareLocalDates(task.dtstart, day) <= 0;
+  return occursOn(parsed.value, task.dtstart, day);
 }
 
 export function buildOccurrence(

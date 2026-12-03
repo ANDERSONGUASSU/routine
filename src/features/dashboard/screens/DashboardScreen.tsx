@@ -1,16 +1,17 @@
-import { Alert, View } from 'react-native';
-import { Sparkles } from 'lucide-react-native';
-import { AppText } from '../../../ui/components/AppText';
-import { Card } from '../../../ui/components/Card';
+import { View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { EmptyState } from '../../../ui/components/EmptyState';
 import { FAB } from '../../../ui/components/FAB';
 import { Screen } from '../../../ui/components/Screen';
 import { useAppTheme } from '../../../ui/theme';
 import { BlockingStatusCard } from '../components/BlockingStatusCard';
-import { CurrentRoutineCard } from '../components/CurrentRoutineCard';
+import { CurrentRoutineTasks } from '../components/CurrentRoutineTasks';
 import { DashboardHeader } from '../components/DashboardHeader';
 import { DashboardSkeleton } from '../components/DashboardSkeleton';
 import { NextRoutineCard } from '../components/NextRoutineCard';
+import { NoRoutineCard } from '../components/NoRoutineCard';
+import { OptionSheet } from '../components/OptionSheet';
+import { useTaskActions } from '../hooks/useTaskActions';
 import { useDashboard } from '../hooks/useDashboard';
 import { useDashboardStore } from '../state/dashboard.store';
 
@@ -19,6 +20,16 @@ export function DashboardScreen() {
   const layer = useDashboardStore(state => state.layer);
   const revision = useDashboardStore(state => state.revision);
   const { loading, error, data } = useDashboard(layer, revision);
+  const { navigate } = useNavigation<{
+    navigate: (name: string) => void;
+  }>();
+
+  const { sheet, routineSheet, toggleDone, openActions, close } =
+    useTaskActions(
+      layer,
+      data,
+      () => useDashboardStore.getState().revision + 1,
+    );
 
   if (loading) {
     return (
@@ -57,23 +68,17 @@ export function DashboardScreen() {
           <DashboardHeader now={data.now} today={data.today} />
 
           {currentRoutine && currentInstance ? (
-            <CurrentRoutineCard
+            <CurrentRoutineTasks
               routine={currentRoutine}
               tasks={data.tasks}
               totalRequired={data.totalRequired}
               pendingRequired={data.pendingRequired}
               rate={data.rate}
+              onToggleTask={toggleDone}
+              onTaskActions={openActions}
             />
           ) : (
-            <Card style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Sparkles size={24} color={theme.colors.accent} />
-              <View style={{ flex: 1, marginLeft: theme.spacing.md, gap: 2 }}>
-                <AppText weight="600">Nenhuma rotina agora</AppText>
-                <AppText variant="caption" muted>
-                  Aproveite o tempo livre até a próxima janela.
-                </AppText>
-              </View>
-            </Card>
+            <NoRoutineCard />
           )}
 
           {nextRoutine && nextInstance ? (
@@ -84,11 +89,25 @@ export function DashboardScreen() {
         </View>
       </Screen>
       <FAB
-        accessibilityLabel="Nova tarefa"
-        onPress={() =>
-          Alert.alert('Nova tarefa', 'O editor de tarefas chega na Fase 2.')
-        }
+        accessibilityLabel="Gerenciar tarefas"
+        onPress={() => navigate('Routines')}
       />
+      {sheet && (
+        <OptionSheet
+          visible={true}
+          title={sheet.title}
+          options={sheet.options}
+          onClose={close}
+        />
+      )}
+      {routineSheet && (
+        <OptionSheet
+          visible={true}
+          title={routineSheet.title}
+          options={routineSheet.options}
+          onClose={close}
+        />
+      )}
     </View>
   );
 }

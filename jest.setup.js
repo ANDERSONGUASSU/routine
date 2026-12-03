@@ -39,3 +39,29 @@ jest.mock('react-native-mmkv', () => {
     })),
   };
 });
+
+jest.mock('react-native-reorderable-list', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    __esModule: true,
+    default: ({ data = [], renderItem, keyExtractor }) =>
+      React.createElement(
+        View,
+        null,
+        data.map((item, index) =>
+          React.createElement(
+            React.Fragment,
+            { key: keyExtractor ? keyExtractor(item) : String(index) },
+            renderItem({ item, index }),
+          ),
+        ),
+      ),
+    reorderItems: (data, from, to) => {
+      const next = [...data];
+      next.splice(to, 0, next.splice(from, 1)[0]);
+      return next;
+    },
+    useReorderableDrag: () => jest.fn(),
+  };
+});
