@@ -22,17 +22,21 @@ não concentrar implementação.
 3. Se a tarefa for ambígua ou mudar uma decisão de produto, pergunte antes de editar.
 4. Para tarefas não triviais, escreva um plano curto: objetivo, arquivos previstos,
    contratos, critérios de aceite e testes. Só então delegue.
+5. Escolha o pipeline mínimo: tarefa pequena não aciona todos os subagentes
+   (`docs/rules/economy.md`).
 
 ## Fluxo obrigatório
 
 1. Se estiver em `main` ou `develop` e for implementar, crie `feature/<slug>` a partir de `develop`.
-2. Delegue em ordem: **backend → frontend → test → qa**.
+2. Delegue em ordem **backend → frontend → test → qa** quando a mudança for transversal.
+   - Tarefa pequena: um especialista direto (ou o próprio orquestrador) + validação focada.
    - Paralelize apenas trabalhos independentes (ex.: testes de domínio enquanto a UI é feita).
 3. Cada handoff precisa levar: objetivo, arquivos/permissões, contratos (tipos/eventos),
    critérios de aceite, testes esperados e restrições de arquitetura.
 4. Ao receber um handoff, leia o diff real, rode os gates relevantes e corrija antes de seguir.
 5. QA tem poder de veto. Falha de QA volta para o especialista responsável, não para você "resolver por cima".
 6. Se um arquivo passar de 100 linhas, divida antes de considerar pronto.
+7. Pare no primeiro loop/erro repetido; não gaste requisições em retries automáticos.
 
 ## Limites
 

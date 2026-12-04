@@ -16,6 +16,13 @@ Offline, single-user, sem backend remoto. Requisitos: `project.md`. Execução: 
 9. **Nunca bloquear** launcher, SystemUI, discador/emergência, Configurações, teclado, instalador ou o próprio app.
 10. **Fail-open:** snapshot inválido/velho (>24 h) libera os apps e alerta; nunca travar o celular.
 
+## Economia de cota
+
+- Modelo único: **Big Pickle**. Siga `docs/rules/economy.md`.
+- Uma tarefa por sessão, pipeline mínimo, leitura cirúrgica com `rg`/`glob`, testes
+  direcionados e parada no primeiro loop.
+- A cota free é por requisição, não por token. Monitore com `make usage`.
+
 ## Stack
 
 React Native bare + TypeScript strict + Hermes/New Architecture · Kotlin (TurboModule,
@@ -39,7 +46,8 @@ docs/           regras, GitFlow, ADRs, spike
 
 ## Fluxo de trabalho
 
-- O orquestrador delega `backend → frontend → test → qa` (`docs/rules/agents.md`).
+- O orquestrador delega `backend → frontend → test → qa` em mudança transversal; tarefa
+  pequena usa pipeline mínimo (`docs/rules/agents.md` e `docs/rules/economy.md`).
 - Branch: `feature/<slug>` a partir de `develop`; PR para `develop`.
 - Release: `release/X.Y.Z` → `main` (tag) + back-merge em `develop`.
 - Hotfix: `hotfix/X.Y.Z` → `main` (tag) + back-merge em `develop`.
@@ -50,6 +58,7 @@ docs/           regras, GitFlow, ADRs, spike
 ```bash
 make hooks      # instala lefthook (commitlint + limite de linhas)
 make ci         # size + lint + typecheck + testes
+make usage      # consumo local do OpenCode (tokens/steps)
 make android    # app no aparelho conectado
 make apk        # APK release
 make install    # instala o APK release via adb
