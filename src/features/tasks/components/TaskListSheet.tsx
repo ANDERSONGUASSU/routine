@@ -86,7 +86,7 @@ export function TaskListSheet({
           onEdit={onEdit}
           onDuplicate={task => void duplicate(task)}
           onDelete={confirmDelete}
-          onReorder={tasks => void reorder(tasks)}
+          onReorder={nextTasks => void reorder(nextTasks)}
         />
       </Card>
     </View>
