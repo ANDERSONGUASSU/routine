@@ -2,13 +2,13 @@
 
 ## Papéis
 
-| Agente | Papel | Edita |
-|---|---|---|
-| `orchestrator` | decompõe, cria branch, delega, valida gates, integra | tudo (com aprovação para git) |
-| `backend` | domínio, dados, migrations, TurboModule, Kotlin | `src/domain`, `src/data`, `src/native`, `src/core`, `src/lib`, `android` |
-| `frontend` | telas, componentes, hooks, design system | `src/app`, `src/features`, `src/ui` |
-| `test` | Jest, SQLite, JUnit, Maestro | apenas testes/fixtures/e2e |
-| `qa` | revisão independente e veto | nada (read-only) |
+| Agente         | Papel                                                | Edita                                                                    |
+| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------ |
+| `orchestrator` | decompõe, cria branch, delega, valida gates, integra | tudo (com aprovação para git)                                            |
+| `backend`      | domínio, dados, migrations, TurboModule, Kotlin      | `src/domain`, `src/data`, `src/native`, `src/core`, `src/lib`, `android` |
+| `frontend`     | telas, componentes, hooks, design system             | `src/app`, `src/features`, `src/ui`                                      |
+| `test`         | Jest, SQLite, JUnit, Maestro                         | apenas testes/fixtures/e2e                                               |
+| `qa`           | revisão independente e veto                          | nada (read-only)                                                         |
 
 ## Pipeline
 
@@ -20,6 +20,8 @@ orchestrator → backend → frontend → test → qa
 
 - **Ordem padrão:** contratos primeiro (backend), UI depois, testes em paralelo quando o
   contrato estabilizar, QA por último.
+- **Pipeline mínimo:** tarefa pequena usa um especialista (ou o orquestrador) + validação
+  focada; não acione todos os papéis. Ver `docs/rules/economy.md`.
 - **Paralelismo:** permitido entre backend e frontend **somente** após o contrato de tipos
   estar escrito; entre test e frontend quando a UI já tem estrutura estável.
 - **QA veta:** achado crítico volta ao dono do arquivo; o orquestrador não "conserta por cima".

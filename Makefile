@@ -2,7 +2,7 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 APK := android/app/build/outputs/apk/release/app-release.apk
 
-.PHONY: help hooks deps lint typecheck test size ci android dev apk install e2e clean version
+.PHONY: help hooks deps lint typecheck test size ci usage android dev apk install e2e clean version
 
 help: ## Lista os comandos
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  %-12s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -25,6 +25,9 @@ test: ## Jest com cobertura
 
 size: ## Limite de 100 linhas por arquivo
 	bash scripts/check-file-size.sh
+
+usage: ## Uso local do OpenCode (tokens/steps)
+	opencode stats --days 1 --models --cost
 
 ci: size lint typecheck test ## Gates locais completos
 
