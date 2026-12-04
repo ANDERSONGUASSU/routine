@@ -1,11 +1,4 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import {
-  CalendarDays,
-  ChartColumn,
-  House,
-  ListChecks,
-  Settings,
-} from 'lucide-react-native';
 import { DashboardScreen } from '../../features/dashboard/screens/DashboardScreen';
 import { useDashboardStore } from '../../features/dashboard/state/dashboard.store';
 import { ListsScreen } from '../../features/lists/screens/ListsScreen';
@@ -13,6 +6,7 @@ import { RoutinesScreen } from '../../features/routines/screens/RoutinesScreen';
 import { SettingsScreen } from '../../features/settings/screens/SettingsScreen';
 import { StatsScreen } from '../../features/stats/screens/StatsScreen';
 import { useAppTheme } from '../../ui/theme';
+import { tabBarIcons } from './TabBarIcons';
 import { useAppReconcile } from './use-app-reconcile';
 
 const Tab = createBottomTabNavigator();
@@ -40,16 +34,14 @@ export function RootNavigator() {
         component={DashboardScreen}
         options={{
           title: 'Início',
-          tabBarIcon: ({ color, size }) => <House color={color} size={size} />,
+          tabBarIcon: tabBarIcons.Home,
         }}
       />
       <Tab.Screen
         name="Routines"
         options={{
           title: 'Rotinas',
-          tabBarIcon: ({ color, size }) => (
-            <CalendarDays color={color} size={size} />
-          ),
+          tabBarIcon: tabBarIcons.Routines,
         }}
       >
         {() => <RoutinesScreen layer={layer} onChanged={bump} />}
@@ -59,9 +51,7 @@ export function RootNavigator() {
         component={ListsScreen}
         options={{
           title: 'Listas',
-          tabBarIcon: ({ color, size }) => (
-            <ListChecks color={color} size={size} />
-          ),
+          tabBarIcon: tabBarIcons.Lists,
         }}
       />
       <Tab.Screen
@@ -69,9 +59,7 @@ export function RootNavigator() {
         component={StatsScreen}
         options={{
           title: 'Estatísticas',
-          tabBarIcon: ({ color, size }) => (
-            <ChartColumn color={color} size={size} />
-          ),
+          tabBarIcon: tabBarIcons.Stats,
         }}
       />
       <Tab.Screen
@@ -79,9 +67,7 @@ export function RootNavigator() {
         component={SettingsScreen}
         options={{
           title: 'Ajustes',
-          tabBarIcon: ({ color, size }) => (
-            <Settings color={color} size={size} />
-          ),
+          tabBarIcon: tabBarIcons.Settings,
         }}
       />
     </Tab.Navigator>

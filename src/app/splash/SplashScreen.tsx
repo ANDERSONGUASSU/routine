@@ -1,4 +1,3 @@
-/* eslint-disable react-native/no-inline-styles */
 import { ActivityIndicator, View } from 'react-native';
 import { AppText } from '../../ui/components/AppText';
 import { useAppTheme } from '../../ui/theme';
