@@ -44,7 +44,7 @@ Fallback: se o spike de build falhar no RN 0.88.1/targetSdk 36, implementar o sc
 - **Notificações:** Android 13+ exige `POST_NOTIFICATIONS`. No Android 12 do aparelho atual não é necessário, mas o código precisa suportar.
 - **MIUI:** economia de bateria/autostart pode atrasar ou suprimir alarmes. A tela de configuração deve mostrar o status e abrir as configurações do sistema.
 - **Limite do Android:** no máximo 50 timestamp triggers ativos por app. O plano precisa de teto e priorização.
-- **Boot/time change:** o NotifyKit recria triggers após reboot; validar mudança de hora e fuso no aparelho. Se não cobrir, adicionar receiver nativo em PR próprio.
+- **Boot/time change:** o manifesto do NotifyKit declara receiver de reboot, mas não declara `TIME_SET` nem `TIMEZONE_CHANGED`. A sincronização ao voltar ao foreground entra no PR 5; o receiver nativo de mudança de hora/fuso fica para o PR 6, com teste manual.
 - **Force-stop:** o Android remove alarmes do app parado; ao abrir, o app re-sincroniza. Isso é fail-open e aceitável.
 
 ---
@@ -104,14 +104,14 @@ Fallback: se o spike de build falhar no RN 0.88.1/targetSdk 36, implementar o sc
 
 Chaves na tabela `settings`:
 
-| Chave | Padrão | Efeito |
-|---|---|---|
-| `notifications.enabled` | `true` | mestre |
-| `notifications.tasks.enabled` | `true` | lembretes de tarefa |
-| `notifications.routine.start` | `true` | início de rotina |
-| `notifications.routine.end` | `true` | fim/pendências |
-| `notifications.routine.completed` | `true` | todas concluídas |
-| `notifications.defaultOffsets` | `[10]` | sugestão ao criar tarefa |
+| Chave                             | Padrão | Efeito                   |
+| --------------------------------- | ------ | ------------------------ |
+| `notifications.enabled`           | `true` | mestre                   |
+| `notifications.tasks.enabled`     | `true` | lembretes de tarefa      |
+| `notifications.routine.start`     | `true` | início de rotina         |
+| `notifications.routine.end`       | `true` | fim/pendências           |
+| `notifications.routine.completed` | `true` | todas concluídas         |
+| `notifications.defaultOffsets`    | `[10]` | sugestão ao criar tarefa |
 
 - A tela de configuração mostra:
   - permissão de notificações;
@@ -179,7 +179,7 @@ Não usar `setTimeout`/`setInterval` para agendamento. O agendamento é sempre d
 - **Deduplicação:** mesma tarefa + mesmo offset + mesmo dia gera um único item.
 - **Passado:** ignorar `at <= now + 30s`.
 - **Fuso/DST:** calcular com `local_date` + minutos, usando `startOfLocalDate` e `addLocalDays` existentes; nunca somar 24 h.
-- **Mudança de hora:** se o NotifyKit não ajustar triggers RTC sozinho, adicionar `TimeChangeReceiver` que dispara uma ressincronização (headless ou WorkManager) — PR próprio, com teste manual.
+- **Mudança de hora:** o manifesto do NotifyKit não declara `TIME_SET` nem `TIMEZONE_CHANGED`; adicionar `TimeChangeReceiver` que dispara uma ressincronização (headless ou WorkManager) no PR 6, com teste manual.
 
 ---
 
@@ -291,7 +291,7 @@ Gates: `npm run lint`, `npm run typecheck`, `npm test -- --runInBand`, `make siz
    - início/fim, pendências, todas concluídas, switches, sincronização após rotina/conclusão.
 5. **`feat(notifications): resync lifecycle and settings`**
    - AppState, boot/time change (conforme validação), tela final de configurações, checklist manual, docs.
-   - Se o NotifyKit não cobrir mudança de hora, dividir o receiver nativo em PR 6.
+   - A cobertura atual do NotifyKit não declara mudança de hora/fuso; dividir o receiver nativo em PR 6.
 
 Cada PR: uma responsabilidade, teste junto, arquivos <=100 linhas e funções <=40.
 
@@ -325,4 +325,4 @@ Cada PR: uma responsabilidade, teste junto, arquivos <=100 linhas e funções <=
 - Máximo de **3 offsets** por tarefa.
 - Janela móvel de **7 dias** para lembretes de tarefa, com teto global de 50 triggers.
 - Rotinas usam triggers diários recorrentes; tarefas usam one-shot na janela.
-- Se o NotifyKit não cobrir mudança de hora/fuso, o receiver nativo vira PR 6.
+- O manifesto atual do NotifyKit não cobre mudança de hora/fuso; o receiver nativo vira PR 6.
