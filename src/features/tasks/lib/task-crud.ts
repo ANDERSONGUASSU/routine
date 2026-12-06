@@ -26,6 +26,7 @@ function withValues(task: Task, values: TaskFormValues, dtstart: string): Task {
     rrule: buildRrule(values.recurrence, dtstart),
     dtstart,
     dueTimeMin: values.dueTimeMin,
+    reminderOffsets: [...values.reminderOffsets],
   };
 }
 

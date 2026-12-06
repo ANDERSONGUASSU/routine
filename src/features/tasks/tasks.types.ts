@@ -36,6 +36,7 @@ export interface TaskFormState {
   priority: TaskPriority;
   estimated: string;
   dueTime: string;
+  reminderOffsets: number[];
   isRequired: boolean;
   recurrence: RecurrenceKind;
   carryOver: CarryPolicy;
@@ -48,6 +49,7 @@ export interface TaskFormValues {
   priority: TaskPriority;
   estimatedMin: number | null;
   dueTimeMin: number | null;
+  reminderOffsets: number[];
   isRequired: boolean;
   recurrence: RecurrenceKind;
   carryOver: CarryPolicy;
