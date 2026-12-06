@@ -3,6 +3,7 @@ import { toLocalDate } from '../../../core/dates';
 import type { DataLayer } from '../../../data/data-layer';
 import type { TaskOccurrenceWithTask } from '../../../data/tasks/occurrences.mappers';
 import type { ManualTransferOption } from '../../../domain/routine/transfer';
+import { notifyIfRoutineTasksCompleted } from './notify-routine-completed';
 
 export async function transferOccurrence(
   layer: DataLayer | null,
@@ -44,6 +45,7 @@ export async function toggleDone(
       occurrence.status === 'done' ? 'pending' : 'done',
       layer.clock.now(),
     );
+    await notifyIfRoutineTasksCompleted(layer, occurrence);
     bump();
   } catch (error) {
     Alert.alert(
