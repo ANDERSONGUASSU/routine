@@ -17,10 +17,24 @@ export async function scheduleReminder(
     {
       type: TriggerType.TIMESTAMP,
       timestamp: item.scheduledAt,
-      repeatFrequency: RepeatFrequency.NONE,
+      repeatFrequency: item.repeatDaily
+        ? RepeatFrequency.DAILY
+        : RepeatFrequency.NONE,
       alarmManager: { allowWhileIdle: true },
     },
   );
+}
+
+export async function displayNow(item: NotificationPlanItem): Promise<void> {
+  await notifee.displayNotification({
+    id: item.id,
+    title: item.title,
+    body: item.body,
+    android: {
+      channelId: item.channelId,
+      smallIcon: 'ic_notification',
+    },
+  });
 }
 
 export function cancelReminder(id: string): Promise<void> {

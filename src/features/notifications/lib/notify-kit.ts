@@ -14,6 +14,7 @@ import {
 } from './status';
 import {
   cancelReminder,
+  displayNow,
   getTriggerNotificationIds,
   scheduleReminder,
 } from './reminders';
@@ -90,5 +91,6 @@ export const notificationScheduler: NotificationScheduler = {
   sendTest,
   getTriggerNotificationIds,
   scheduleReminder,
+  displayNow,
   cancelReminder,
 };
