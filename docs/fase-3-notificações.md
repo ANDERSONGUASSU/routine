@@ -179,7 +179,7 @@ Não usar `setTimeout`/`setInterval` para agendamento. O agendamento é sempre d
 - **Deduplicação:** mesma tarefa + mesmo offset + mesmo dia gera um único item.
 - **Passado:** ignorar `at <= now + 30s`.
 - **Fuso/DST:** calcular com `local_date` + minutos, usando `startOfLocalDate` e `addLocalDays` existentes; nunca somar 24 h.
-- **Mudança de hora:** o manifesto do NotifyKit não declara `TIME_SET` nem `TIMEZONE_CHANGED`; adicionar `TimeChangeReceiver` que dispara uma ressincronização (headless ou WorkManager) no PR 6, com teste manual.
+- **Mudança de hora:** o PR 6 adiciona `TimeChangeReceiver` para `TIME_SET`/`TIMEZONE_CHANGED`, que dispara `NotificationSyncService` via Headless JS. A validação manual de ajuste de hora/fuso no aparelho continua pendente.
 
 ---
 
