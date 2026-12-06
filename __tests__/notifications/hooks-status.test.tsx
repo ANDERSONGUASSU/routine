@@ -19,6 +19,9 @@ const createScheduler = () => ({
   requestPermission: jest.fn(async () => 'granted' as const),
   openSettings: jest.fn(async () => undefined),
   sendTest: jest.fn(async () => undefined),
+  getTriggerNotificationIds: jest.fn(async () => []),
+  scheduleReminder: jest.fn(async () => undefined),
+  cancelReminder: jest.fn(async () => undefined),
 });
 type FakeScheduler = ReturnType<typeof createScheduler>;
 
