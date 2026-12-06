@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
-import { reconcile } from '../../domain/routine/reconcile';
-import { createReconcileDeps } from '../../data/reconcile-deps';
 import type { DataLayer } from '../../data/data-layer';
+import { resyncOnActive } from './resync-on-active';
 
 export function useAppReconcile(
   layer: DataLayer | null,
@@ -15,12 +14,7 @@ export function useAppReconcile(
       'change',
       async nextState => {
         if (nextState === 'active') {
-          try {
-            await reconcile(layer.clock.now(), createReconcileDeps(layer));
-            onReconciled();
-          } catch {
-            // Falha silenciosa — o usuário vê o estado ao reabrir
-          }
+          await resyncOnActive(layer, onReconciled);
         }
       },
     );
