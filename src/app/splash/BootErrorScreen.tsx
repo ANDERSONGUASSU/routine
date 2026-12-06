@@ -1,4 +1,3 @@
-/* eslint-disable react-native/no-inline-styles */
 import { View } from 'react-native';
 import { RefreshCw } from 'lucide-react-native';
 import { AppText } from '../../ui/components/AppText';

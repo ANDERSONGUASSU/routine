@@ -17,7 +17,7 @@ export interface TaskListRowProps {
   onDelete: (task: Task) => void;
 }
 
-export const TaskListRow = memo(function TaskListRow({
+export const TaskListRow = memo(function TaskListRowView({
   task,
   onEdit,
   onDuplicate,

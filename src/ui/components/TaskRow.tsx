@@ -1,4 +1,3 @@
-/* eslint-disable react-native/no-inline-styles */
 import { memo } from 'react';
 import { Pressable } from 'react-native';
 import type { GestureResponderEvent } from 'react-native';
@@ -18,7 +17,7 @@ export interface TaskRowProps {
   onLongPress?: (event: GestureResponderEvent) => void;
 }
 
-const TaskRowComponent = memo(function TaskRowComponent({
+const TaskRowComponent = memo(function TaskRowView({
   title,
   required,
   done = false,

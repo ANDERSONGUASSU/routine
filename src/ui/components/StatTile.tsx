@@ -12,7 +12,6 @@ export function StatTile({ label, value, hint }: StatTileProps) {
   const theme = useAppTheme();
   return (
     <View
-      // eslint-disable-next-line react-native/no-inline-styles
       style={{
         backgroundColor: theme.colors.surface,
         borderRadius: theme.radius.md,
