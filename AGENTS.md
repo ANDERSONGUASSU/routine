@@ -26,7 +26,7 @@ Offline, single-user, sem backend remoto. Requisitos: `project.md`. Execução: 
 ## Stack
 
 React Native bare + TypeScript strict + Hermes/New Architecture · Kotlin (TurboModule,
-AccessibilityService, overlay) · SQLite (`op-sqlite`) · Zustand · Notifee · Maestro.
+AccessibilityService, overlay) · SQLite (`op-sqlite`) · Zustand · NotifyKit (fork do Notifee) · Maestro.
 
 ## Mapa do repositório
 
