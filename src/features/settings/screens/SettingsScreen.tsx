@@ -1,17 +1,18 @@
-import { Settings } from 'lucide-react-native';
-import { EmptyState } from '../../../ui/components/EmptyState';
+import { AppText } from '../../../ui/components/AppText';
 import { Screen } from '../../../ui/components/Screen';
+import { SectionHeader } from '../../../ui/components/SectionHeader';
 import { useAppTheme } from '../../../ui/theme';
+import { NotificationsSection } from '../../notifications';
 
 export function SettingsScreen() {
   const theme = useAppTheme();
   return (
-    <Screen>
-      <EmptyState
-        title="Ajustes"
-        description="Permissões, bloqueio e backup chegam nas próximas fases."
-        icon={<Settings size={40} color={theme.colors.accent} />}
-      />
+    <Screen scroll>
+      <SectionHeader title="Notificações" />
+      <NotificationsSection />
+      <AppText variant="caption" muted style={{ marginTop: theme.spacing.xl }}>
+        Os lembretes são gerados no próprio aparelho e funcionam offline.
+      </AppText>
     </Screen>
   );
 }

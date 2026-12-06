@@ -99,7 +99,7 @@ O aparelho alvo é um **Poco M3 com MIUI 14 sobre Android 12 e 4 GB de RAM** —
 | ADR-06 | **Snapshot de política em arquivo** escrito pelo JS, lido pelo Kotlin               | Kotlin lendo SQLite direto                 | Desacopla o serviço do banco/migrações; leitura O(1); testável; funciona com JS morto.                                                    |
 | ADR-07 | **Overlay nativo** `TYPE_ACCESSIBILITY_OVERLAY` (XML/Views)                         | Abrir Activity do RN, notificação          | Instantâneo, sem cold start do JS, cobre o app bloqueado sem piscar.                                                                      |
 | ADR-08 | **Zustand + repositórios** (sem React Query)                                        | Redux, React Query                         | Dados locais, sem rede; menos boilerplate. React Query só se houver sincronização futura.                                                 |
-| ADR-09 | **Notifee** para notificações + `AlarmManager` nativo para fronteiras               | Apenas WorkManager                         | Notifee cobre agendamento/recorrência/UI; fronteiras de rotina precisam de exatidão.                                                      |
+| ADR-09 | **NotifyKit** (fork do Notifee) para notificações + `AlarmManager` nativo para fronteiras               | Apenas WorkManager                         | NotifyKit cobre agendamento/recorrência/UI; fronteiras de rotina precisam de exatidão.                                                      |
 | ADR-10 | **Distribuição por APK assinado (sideload)**, sem Play Store                        | Play Store                                 | Política da Play proíbe bloqueio por acessibilidade; uso pessoal.                                                                         |
 | ADR-11 | **MMKV** para preferências quentes (tema, flags) e SQLite para domínio              | Tudo em SQLite                             | Boot mais rápido e menos I/O no tema.                                                                                                     |
 | ADR-12 | **Monólito modular** em um app, sem monorepo de pacotes                             | Turborepo/Nx                               | Um único consumidor; complexidade não se paga.                                                                                            |
@@ -140,7 +140,7 @@ O aparelho alvo é um **Poco M3 com MIUI 14 sobre Android 12 e 4 GB de RAM** —
 │  PolicyEngine (avaliação pura, testável em JUnit)                │
 │  BlockAccessibilityService → BlockOverlayView                    │
 │  BoundaryAlarmReceiver / BootReceiver / TimeChangeReceiver       │
-│  ReminderScheduler (AlarmManager + Notifee)                      │
+│  ReminderScheduler (AlarmManager + NotifyKit)                    │
 │  WatchdogForegroundService (FGS specialUse)                      │
 │  PackageCatalog (apps instalados + ícones)                       │
 └──────────────────────────────────────────────────────────────────┘
@@ -671,7 +671,7 @@ adb shell monkey -p com.instagram.android 1          # abrir app alvo
 - `react-native-reorderable-list` (drag & drop de tarefas).
 - `@react-native-community/datetimepicker`, `date-fns` + locale pt-BR.
 - `react-hook-form` + `zod` (formulários/import), `zustand`, `react-native-mmkv`.
-- `notifee` (notificações), `react-native-bootsplash` (splash), autenticação via módulo Kotlin (`BiometricPrompt`), sem biblioteca de PIN.
+- `react-native-notify-kit` (fork mantido do Notifee), `react-native-bootsplash` (splash), autenticação via módulo Kotlin (`BiometricPrompt`), sem biblioteca de PIN.
 - Gráficos: `react-native-gifted-charts` (barras/linha) + heatmap próprio com `react-native-svg`.
 
 ### 7.2 Navegação e telas
@@ -907,10 +907,19 @@ Automação do bloqueio (script adb): abrir pacote com `adb shell monkey -p <pkg
 
 ### Fase 3 — Notificações (1,5 semana)
 
-- Notifee + canais + permissão `POST_NOTIFICATIONS` (Android 13+; no aparelho atual não é necessária).
+- NotifyKit (fork do Notifee) + canais + permissão `POST_NOTIFICATIONS` (Android 13+; no aparelho atual não é necessária).
 - Lembretes por tarefa (offset), início/fim de rotina, pendências, "todas concluídas".
 - Reagendamento em boot/mudança de hora/edição.
 - Tela de configuração de notificações + testes com app fechado.
+
+**Status (2026-12-06) — PR 1 aberto (`feature/notifications-foundation`):**
+
+- Spec detalhada em `docs/fase-3-notificações.md`.
+- ✅ `react-native-notify-kit@10.10.2` instalado e build debug verde no RN 0.88.1 (JDK 21); manifesto merged traz `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, receivers de boot/alarme e `NotifeeInitProvider`.
+- ✅ Canais `rotina-tasks`/`rotina-routines`, status de permissão (notificação, alarme exato, bateria) e notificação de teste na tela de Ajustes.
+- ✅ `INTERNET` removida do manifesto **release** (`android/app/src/release/AndroidManifest.xml`); o debug mantém para o Metro.
+- ✅ Testes: 41 suítes / 218 testes; `make ci` verde.
+- ⏳ Pendente: agendamento (`plan.ts`/serviço), lembretes no editor de tarefa, switches, resync em boot/mudança de hora e validação no aparelho (PRs 2–5 do plano).
 
 ### Fase 4 — Bloqueador em produção (4 semanas)
 
