@@ -93,7 +93,7 @@ jobs:
           if grep -qw detekt <<< "$tasks"; then ./gradlew detekt; else echo "detekt pendente"; fi
       - name: Unit tests
         working-directory: android
-        run: ./gradlew testDebugUnitTest --no-daemon
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
       - name: APK debug
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
