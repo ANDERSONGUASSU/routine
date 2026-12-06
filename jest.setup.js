@@ -65,3 +65,39 @@ jest.mock('react-native-reorderable-list', () => {
     useReorderableDrag: () => jest.fn(),
   };
 });
+
+jest.mock('react-native-notify-kit', () => {
+  const AuthorizationStatus = {
+    NOT_DETERMINED: -1,
+    DENIED: 0,
+    AUTHORIZED: 1,
+    PROVISIONAL: 2,
+  };
+  const AndroidNotificationSetting = {
+    NOT_SUPPORTED: -1,
+    DISABLED: 0,
+    ENABLED: 1,
+  };
+  const AndroidImportance = { DEFAULT: 3 };
+  return {
+    __esModule: true,
+    default: {
+      getChannels: jest.fn(async () => []),
+      createChannels: jest.fn(async () => undefined),
+      getNotificationSettings: jest.fn(async () => ({
+        authorizationStatus: 1,
+        android: { alarm: 1 },
+      })),
+      requestPermission: jest.fn(async () => ({
+        authorizationStatus: 1,
+        android: { alarm: 1 },
+      })),
+      openNotificationSettings: jest.fn(async () => undefined),
+      isBatteryOptimizationEnabled: jest.fn(async () => false),
+      displayNotification: jest.fn(async () => undefined),
+    },
+    AuthorizationStatus,
+    AndroidNotificationSetting,
+    AndroidImportance,
+  };
+});
