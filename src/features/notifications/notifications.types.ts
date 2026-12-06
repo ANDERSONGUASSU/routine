@@ -1,3 +1,5 @@
+import type { NotificationPlanItem } from '../../domain/notifications/plan.types';
+
 export type NotificationPermissionStatus =
   | 'granted'
   | 'denied'
@@ -22,6 +24,11 @@ export interface NotificationScheduler {
   requestPermission(): Promise<NotificationPermissionStatus>;
   openSettings(): Promise<void>;
   sendTest(): Promise<void>;
+  getTriggerNotificationIds(): Promise<string[]>;
+  /** Schedule a reminder based on a NotificationPlanItem */
+  scheduleReminder(item: NotificationPlanItem): Promise<void>;
+  /** Cancel a reminder by its unique id */
+  cancelReminder(id: string): Promise<void>;
 }
 
 export interface NotificationStatusAction {

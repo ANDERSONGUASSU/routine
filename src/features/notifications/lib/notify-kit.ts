@@ -12,6 +12,11 @@ import {
   mapAuthorizationStatus,
   mapBatteryOptimization,
 } from './status';
+import {
+  cancelReminder,
+  getTriggerNotificationIds,
+  scheduleReminder,
+} from './reminders';
 
 export const TASK_CHANNEL_ID = 'rotina-tasks';
 export const ROUTINE_CHANNEL_ID = 'rotina-routines';
@@ -83,4 +88,7 @@ export const notificationScheduler: NotificationScheduler = {
   requestPermission,
   openSettings,
   sendTest,
+  getTriggerNotificationIds,
+  scheduleReminder,
+  cancelReminder,
 };
