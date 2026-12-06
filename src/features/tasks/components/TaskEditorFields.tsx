@@ -1,9 +1,10 @@
-import { Switch, View } from 'react-native';
-import { AppText } from '../../../ui/components/AppText';
+import { View } from 'react-native';
 import { useAppTheme } from '../../../ui/theme';
 import type { TaskFormState } from '../tasks.types';
 import { TaskCarryChips } from './TaskCarryChips';
 import { TaskPriorityChips } from './TaskPriorityChips';
+import { TaskReminderChips } from './TaskReminderChips';
+import { TaskRequiredToggle } from './TaskRequiredToggle';
 import { TaskTextField } from './TaskTextField';
 
 interface Props {
@@ -59,27 +60,14 @@ export function TaskEditorFields({ state, onChange }: Props) {
           />
         </View>
       </View>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          minHeight: 44,
-          gap: theme.spacing.sm,
-        }}
-      >
-        <View style={{ flex: 1 }}>
-          <AppText weight="600">Obrigatória</AppText>
-          <AppText variant="caption" muted>
-            Precisa ser feita para liberar a rotina.
-          </AppText>
-        </View>
-        <Switch
-          value={state.isRequired}
-          onValueChange={isRequired => onChange({ isRequired })}
-          accessibilityLabel="Tarefa obrigatória"
-          accessibilityRole="switch"
-        />
-      </View>
+      <TaskReminderChips
+        value={state.reminderOffsets}
+        onChange={reminderOffsets => onChange({ reminderOffsets })}
+      />
+      <TaskRequiredToggle
+        value={state.isRequired}
+        onChange={isRequired => onChange({ isRequired })}
+      />
       <TaskCarryChips
         value={state.carryOver}
         recurrence={state.recurrence}
