@@ -27,6 +27,7 @@ export interface NotificationScheduler {
   getTriggerNotificationIds(): Promise<string[]>;
   /** Schedule a reminder based on a NotificationPlanItem */
   scheduleReminder(item: NotificationPlanItem): Promise<void>;
+  displayNow(item: NotificationPlanItem): Promise<void>;
   /** Cancel a reminder by its unique id */
   cancelReminder(id: string): Promise<void>;
 }

@@ -8,7 +8,7 @@ export type NotificationPlanItem = {
   /** The reminder offset in minutes before the reference time */
   offset: number;
   /** The type of reference: 'dueTime' (task dueTimeMin) or 'routineStart' */
-  reference: 'dueTime' | 'routineStart';
+  reference: 'dueTime' | 'routineStart' | 'routineEnd' | 'routineCompleted';
   /** The title to display in the notification */
   title: string;
   /** The body text to display in the notification */
@@ -19,4 +19,5 @@ export type NotificationPlanItem = {
   channelName: string;
   /** The scheduled timestamp (ms since epoch) */
   scheduledAt: number;
+  repeatDaily?: boolean;
 };

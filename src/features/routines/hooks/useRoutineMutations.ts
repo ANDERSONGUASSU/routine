@@ -4,7 +4,7 @@ import type { Routine } from '../../../domain/routine/types';
 import { runOptimistic } from '../lib/persist';
 import { buildRoutine } from '../lib/routine-factory';
 import type { CreateRoutineInput } from '../routines.types';
-import { notificationService } from '../../notifications/service';
+import { syncNotifications } from '../../notifications/lib/sync';
 
 export interface RoutineMutations {
   toggleEnabled: (routine: Routine, enabled: boolean) => Promise<void>;
@@ -34,7 +34,7 @@ export function useRoutineMutations(
         previous,
         () => layer.repositories.routines.updateRoutine(updated),
       );
-      await notificationService.syncTaskReminders(layer);
+      await syncNotifications(layer);
     },
     [layer, setRoutines, setError, onChanged],
   );
@@ -67,7 +67,7 @@ export function useRoutineMutations(
       if (!layer) throw new Error('Banco de dados indisponível.');
       const routine = buildRoutine(layer, input, routines);
       await layer.repositories.routines.insertRoutine(routine);
-      await notificationService.syncTaskReminders(layer);
+      await syncNotifications(layer);
       await reload();
       onChanged?.();
     },
@@ -87,7 +87,7 @@ export function useRoutineMutations(
             layer.clock.now(),
           ),
       );
-      await notificationService.syncTaskReminders(layer);
+      await syncNotifications(layer);
     },
     [layer, routines, setRoutines, setError, onChanged],
   );

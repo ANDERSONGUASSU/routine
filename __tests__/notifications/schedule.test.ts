@@ -28,6 +28,9 @@ function makeScheduler(): jest.Mocked<NotificationScheduler> {
     scheduleReminder: jest.fn<Promise<void>, [item: NotificationPlanItem]>(
       async () => undefined,
     ),
+    displayNow: jest.fn<Promise<void>, [item: NotificationPlanItem]>(
+      async () => undefined,
+    ),
     cancelReminder: jest.fn<Promise<void>, [id: string]>(async () => undefined),
   };
 }
