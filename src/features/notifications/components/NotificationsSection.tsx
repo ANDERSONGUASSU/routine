@@ -11,31 +11,36 @@ import {
 import { NotificationStatusFallback } from './NotificationStatusFallback';
 import { NotificationStatusRow } from './NotificationStatusRow';
 import { NotificationTestButton } from './NotificationTestButton';
+import { NotificationPreferencesControls } from './NotificationPreferencesControls';
+import type { DataLayer } from '../../../data/data-layer';
 
-export function NotificationsSection() {
+export function NotificationsSection({ layer }: { layer: DataLayer | null }) {
   const theme = useAppTheme();
   const api = useNotificationStatus(notificationScheduler);
-
-  if (!api.status) {
-    return (
-      <NotificationStatusFallback
-        loading={api.loading}
-        error={api.error}
-        onRetry={api.refresh}
-      />
-    );
-  }
 
   return (
     <View style={{ gap: theme.spacing.lg }}>
       <View>
-        <NotificationStatusRow
-          model={describePermission(api.status.permission)}
-          action={buildAction(api.status, api)}
-        />
-        <NotificationStatusRow model={describeAlarm(api.status.alarm)} />
-        <NotificationStatusRow model={describeBattery(api.status.battery)} />
+        {api.status ? (
+          <>
+            <NotificationStatusRow
+              model={describePermission(api.status.permission)}
+              action={buildAction(api.status, api)}
+            />
+            <NotificationStatusRow model={describeAlarm(api.status.alarm)} />
+            <NotificationStatusRow
+              model={describeBattery(api.status.battery)}
+            />
+          </>
+        ) : (
+          <NotificationStatusFallback
+            loading={api.loading}
+            error={api.error}
+            onRetry={api.refresh}
+          />
+        )}
       </View>
+      <NotificationPreferencesControls layer={layer} />
       <NotificationTestButton
         sending={api.sending}
         sent={api.testSent}
