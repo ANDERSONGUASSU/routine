@@ -3,6 +3,7 @@ import type { DataLayer } from '../../../data/data-layer';
 import type { Routine, Task } from '../../../domain/routine/types';
 import { messageOf } from '../lib/message';
 import { buildDuplicate, nextPosition } from '../lib/task-crud';
+import { notificationService } from '../../notifications/service';
 
 export interface TaskListState {
   tasks: Task[];
@@ -49,6 +50,7 @@ export function useTaskList(
       if (!layer) return;
       try {
         await operation();
+        await notificationService.syncTaskReminders(layer);
         await load();
         onChanged?.();
       } catch (err) {
