@@ -1,5 +1,9 @@
 import type { SqlExecutor } from './sqlite/driver';
 import {
+  createNotificationPreferencesRepository,
+  type NotificationPreferencesRepository,
+} from './notifications/preferences.repository';
+import {
   createBlockedAppsRepository,
   type BlockedAppsRepository,
 } from './blocking/blocked-apps.repository';
@@ -34,6 +38,7 @@ import {
 
 export interface Repositories {
   settings: SettingsRepository;
+  notificationPreferences: NotificationPreferencesRepository;
   routines: RoutinesRepository;
   instances: InstancesRepository;
   tasks: TasksRepository;
@@ -44,8 +49,10 @@ export interface Repositories {
 }
 
 export function createRepositories(db: SqlExecutor): Repositories {
+  const settings = createSettingsRepository(db);
   return {
-    settings: createSettingsRepository(db),
+    settings,
+    notificationPreferences: createNotificationPreferencesRepository(settings),
     routines: createRoutinesRepository(db),
     instances: createInstancesRepository(db),
     tasks: createTasksRepository(db),
