@@ -22,6 +22,27 @@ class SnapshotStore(private val dir: File, private val isDebug: Boolean) {
         return snapshot
     }
 
+    fun peek(): PolicySnapshot? =
+        readCachedOrFile()?.takeIf { it.schemaVersion == PolicySnapshot.SCHEMA_VERSION }
+
+    fun write(raw: String): Boolean {
+        val parsed = SnapshotParser.parse(raw) ?: return false
+        if (parsed.schemaVersion != PolicySnapshot.SCHEMA_VERSION) return false
+        val tmp = File(dir, "$FILE_NAME.tmp")
+        val moved = runCatching {
+            dir.mkdirs()
+            tmp.writeText(raw)
+            tmp.renameTo(file)
+        }.onFailure { Log.w(TAG, "Failed to write snapshot", it) }.getOrDefault(false)
+        if (!moved) {
+            tmp.delete()
+            Log.w(TAG, "Snapshot write failed; keeping previous")
+        } else {
+            clearCache()
+        }
+        return moved
+    }
+
     private fun readCachedOrFile(): PolicySnapshot? {
         val f = file
         if (!f.exists()) return clearCache()

@@ -2,6 +2,14 @@
   "name": "dev.anderson.rotina",
   "version": "0.1.0",
   "private": true,
+  "codegenConfig": {
+    "name": "RoutineSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/native",
+    "android": {
+      "javaPackageName": "dev.anderson.rotina.bridge"
+    }
+  },
   "scripts": {
     "android": "react-native run-android",
     "start": "react-native start",
