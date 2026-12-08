@@ -41,11 +41,6 @@ object NativeAllowlist {
         "com.miui.securitycenter",
         "com.miui.securitycore",
         "com.lbe.security.miui",
-        "com.android.phone",
-        "com.android.server.telecom",
-        "com.android.dialer",
-        "com.google.android.dialer",
-        "com.android.emergency",
     )
 
     fun isAlwaysAllowed(pkg: String): Boolean = pkg in ALWAYS_ALLOWED

@@ -13,6 +13,10 @@ class SnapshotStore(private val dir: File) {
 
     fun peek(): PolicySnapshot? = read()
 
+    fun invalidate() {
+        clearCache()
+    }
+
     fun write(raw: String): Boolean {
         val parsed = SnapshotParser.parse(raw) ?: return false
         if (parsed.schemaVersion != PolicySnapshot.SCHEMA_VERSION) return false
