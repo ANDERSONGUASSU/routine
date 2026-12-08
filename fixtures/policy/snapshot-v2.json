@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": 1700000000000,
+  "timezone": "America/Sao_Paulo",
+  "horizonEnd": 1700129600000,
+  "pausedUntil": null,
+  "allowlist": ["com.example.exception"],
+  "segments": [
+    {
+      "start": 1699996400000,
+      "end": 1700003600000,
+      "instanceId": "ri_morning",
+      "routineId": "r_morning",
+      "routineName": "Manhã",
+      "requiredTotal": 3,
+      "requiredPending": 1,
+      "pendingTitles": ["Estudar"],
+      "message": "Conclua as tarefas",
+      "packages": ["com.google.android.youtube", "com.instagram.android"]
+    },
+    {
+      "start": 1700010000000,
+      "end": 1700018000000,
+      "instanceId": "ri_overlap",
+      "routineId": "r_overlap",
+      "routineName": "Sobreposição",
+      "requiredTotal": 4,
+      "requiredPending": 2,
+      "pendingTitles": ["Ler", "Treinar"],
+      "message": "Pendências",
+      "packages": ["com.google.android.youtube"]
+    }
+  ]
+}

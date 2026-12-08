@@ -4,14 +4,13 @@ import android.app.KeyguardManager
 import android.content.Context
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
-import dev.anderson.rotina.BuildConfig
 import dev.anderson.rotina.blocking.BlockingRuntime
 import dev.anderson.rotina.permissions.PermissionStatus
 import dev.anderson.rotina.permissions.SettingsLinks
 import dev.anderson.rotina.policy.SnapshotStore
 
 class RoutineModule(reactContext: ReactApplicationContext) : NativeRoutineSpec(reactContext) {
-    private val store = SnapshotStore(reactContext.filesDir, BuildConfig.DEBUG)
+    private val store = SnapshotStore(reactContext.filesDir)
 
     override fun getBlockStatus(promise: Promise) = guard(promise, "E_STATUS") {
         val now = System.currentTimeMillis()

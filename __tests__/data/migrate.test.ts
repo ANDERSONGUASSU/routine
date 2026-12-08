@@ -6,8 +6,8 @@ describe('runMigrations', () => {
     const driver = createSqliteTestDriver();
     const version = await runMigrations(driver);
     const result = await driver.execute('PRAGMA user_version;');
-    expect(version).toBe(4);
-    expect(result.rows[0]?.user_version).toBe(4);
+    expect(version).toBe(5);
+    expect(result.rows[0]?.user_version).toBe(5);
     await driver.close();
   });
 
@@ -16,7 +16,7 @@ describe('runMigrations', () => {
     const first = await runMigrations(driver);
     const second = await runMigrations(driver);
     expect(second).toBe(first);
-    expect(second).toBe(4);
+    expect(second).toBe(5);
     await driver.close();
   });
 
@@ -25,7 +25,7 @@ describe('runMigrations', () => {
     await runMigrations(driver);
     await runMigrations(driver);
     const result = await driver.execute('PRAGMA user_version;');
-    expect(result.rows[0]?.user_version).toBe(4);
+    expect(result.rows[0]?.user_version).toBe(5);
     await driver.close();
   });
 });

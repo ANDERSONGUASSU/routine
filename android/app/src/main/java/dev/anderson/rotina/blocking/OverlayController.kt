@@ -9,7 +9,7 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.TextView
 import dev.anderson.rotina.R
-import dev.anderson.rotina.policy.RoutineInstance
+import dev.anderson.rotina.policy.PolicySegment
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -21,9 +21,9 @@ class OverlayController(
     private val wm = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     private var overlay: View? = null
 
-    fun show(instance: RoutineInstance) {
+    fun show(segment: PolicySegment) {
         val view = overlay ?: createView() ?: return
-        bind(view, instance)
+        bind(view, segment)
         view.requestFocus()
     }
 
@@ -55,14 +55,14 @@ class OverlayController(
         return view
     }
 
-    private fun bind(view: View, i: RoutineInstance) {
-        view.findViewById<TextView>(R.id.block_routine).text = i.name
+    private fun bind(view: View, s: PolicySegment) {
+        view.findViewById<TextView>(R.id.block_routine).text = s.routineName
         view.findViewById<TextView>(R.id.block_progress).text =
-            context.getString(R.string.block_progress, i.requiredPending, i.requiredTotal)
+            context.getString(R.string.block_progress, s.requiredPending, s.requiredTotal)
         view.findViewById<TextView>(R.id.block_until).text =
-            context.getString(R.string.block_until, formatTime(i.end))
-        view.findViewById<TextView>(R.id.block_tasks).text = formatTasks(i.pendingTitles)
-        view.findViewById<TextView>(R.id.block_message).text = i.message
+            context.getString(R.string.block_until, formatTime(s.end))
+        view.findViewById<TextView>(R.id.block_tasks).text = formatTasks(s.pendingTitles)
+        view.findViewById<TextView>(R.id.block_message).text = s.message
     }
 
     private fun formatTime(epochMs: Long): String =

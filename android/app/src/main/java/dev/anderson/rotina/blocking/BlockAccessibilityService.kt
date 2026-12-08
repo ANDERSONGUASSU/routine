@@ -3,7 +3,6 @@ package dev.anderson.rotina.blocking
 import android.accessibilityservice.AccessibilityService
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
-import dev.anderson.rotina.BuildConfig
 import dev.anderson.rotina.policy.Decision
 import dev.anderson.rotina.policy.NativeAllowlist
 import dev.anderson.rotina.policy.PolicyEngine
@@ -16,7 +15,7 @@ class BlockAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
-        store = SnapshotStore(filesDir, BuildConfig.DEBUG)
+        store = SnapshotStore(filesDir)
         overlay = OverlayController(this) { performGlobalAction(GLOBAL_ACTION_HOME) }
         Log.i(TAG, "BlockAccessibilityService connected")
     }
@@ -25,7 +24,7 @@ class BlockAccessibilityService : AccessibilityService() {
         val pkg = packageForEvent(event) ?: return
         if (NativeAllowlist.isOverlayTransient(pkg)) return
         val now = System.currentTimeMillis()
-        val snapshot = store?.read(now)
+        val snapshot = store?.read()
         val decision = PolicyEngine.evaluate(now, pkg, snapshot)
         applyDecision(pkg, decision)
     }
@@ -43,9 +42,9 @@ class BlockAccessibilityService : AccessibilityService() {
             is Decision.Block -> {
                 if (pkg == currentBlockedPkg) return
                 currentBlockedPkg = pkg
-                overlay?.show(decision.instance)
+                overlay?.show(decision.segment)
             }
-            else -> {
+            is Decision.Allow -> {
                 currentBlockedPkg = null
                 overlay?.hide()
             }

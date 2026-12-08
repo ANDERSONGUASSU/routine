@@ -10,6 +10,7 @@ const COLUMNS =
 
 export interface InstancesRepository {
   listInstancesByDate(localDate: string): Promise<RoutineInstance[]>;
+  listInstancesInRange(from: number, to: number): Promise<RoutineInstance[]>;
   upsertInstance(instance: RoutineInstance): Promise<void>;
   updateInstanceState(
     id: string,
@@ -28,6 +29,19 @@ export function createInstancesRepository(
         `SELECT ${COLUMNS} FROM routine_instances
          WHERE local_date = ? ORDER BY planned_start;`,
         [localDate],
+      );
+      return result.rows.map(rowToInstance);
+    },
+
+    async listInstancesInRange(
+      from: number,
+      to: number,
+    ): Promise<RoutineInstance[]> {
+      const result = await db.execute(
+        `SELECT ${COLUMNS} FROM routine_instances
+         WHERE planned_start < ? AND planned_end > ?
+         ORDER BY planned_start, id;`,
+        [to, from],
       );
       return result.rows.map(rowToInstance);
     },

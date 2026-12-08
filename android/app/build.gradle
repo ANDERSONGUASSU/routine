@@ -87,6 +87,12 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
+    sourceSets {
+        test {
+            resources.srcDirs += ["$rootDir/../fixtures"]
+        }
+    }
+
     namespace "dev.anderson.rotina"
     defaultConfig {
         applicationId "dev.anderson.rotina"

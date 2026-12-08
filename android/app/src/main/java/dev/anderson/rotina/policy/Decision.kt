@@ -1,9 +1,17 @@
 package dev.anderson.rotina.policy
 
 sealed class Decision {
-    data object Allow : Decision()
-    data class AllowReason(val reason: Reason) : Decision()
-    data class Block(val instance: RoutineInstance) : Decision()
+    data class Allow(val reason: Reason) : Decision()
+    data class Block(val segment: PolicySegment) : Decision()
 
-    enum class Reason { PAUSED, NO_ROUTINE, ALL_REQUIRED_DONE }
+    enum class Reason {
+        ALLOWLIST,
+        FAIL_OPEN,
+        STALE,
+        EXCEPTION,
+        PAUSED,
+        NO_ACTIVE_SEGMENT,
+        NOT_SELECTED,
+        ALL_REQUIRED_DONE,
+    }
 }
