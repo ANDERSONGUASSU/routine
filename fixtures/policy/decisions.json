@@ -1,0 +1,222 @@
+{
+  "now": 1700000000000,
+  "snapshot": {
+    "schemaVersion": 2,
+    "generatedAt": 1700000000000,
+    "timezone": "America/Sao_Paulo",
+    "horizonEnd": 1700129600000,
+    "pausedUntil": null,
+    "allowlist": ["com.example.exception"],
+    "segments": [
+      {
+        "start": 1699996400000,
+        "end": 1700003600000,
+        "instanceId": "ri_morning",
+        "routineId": "r_morning",
+        "routineName": "Manhã",
+        "requiredTotal": 3,
+        "requiredPending": 1,
+        "pendingTitles": ["Estudar"],
+        "message": "Conclua as tarefas",
+        "packages": ["com.google.android.youtube", "com.instagram.android"]
+      },
+      {
+        "start": 1700003600000,
+        "end": 1700010800000,
+        "instanceId": "ri_night",
+        "routineId": "r_night",
+        "routineName": "Noite",
+        "requiredTotal": 2,
+        "requiredPending": 0,
+        "pendingTitles": [],
+        "message": "Tudo concluído",
+        "packages": ["com.instagram.android"]
+      },
+      {
+        "start": 1700010000000,
+        "end": 1700018000000,
+        "instanceId": "ri_overlap",
+        "routineId": "r_overlap",
+        "routineName": "Sobreposição",
+        "requiredTotal": 4,
+        "requiredPending": 2,
+        "pendingTitles": ["Ler", "Treinar"],
+        "message": "Pendências",
+        "packages": ["com.google.android.youtube"]
+      },
+      {
+        "start": 1700010800000,
+        "end": 1700018000000,
+        "instanceId": "ri_overlap_done",
+        "routineId": "r_overlap_done",
+        "routineName": "Sobreposição concluída",
+        "requiredTotal": 1,
+        "requiredPending": 0,
+        "pendingTitles": [],
+        "message": "Concluída",
+        "packages": ["com.google.android.youtube"]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "allowlist nativa vence snapshot nulo",
+      "pkg": "com.android.systemui",
+      "snapshot": null,
+      "expected": { "outcome": "allow", "reason": "ALLOWLIST" }
+    },
+    {
+      "name": "snapshot nulo libera",
+      "pkg": "com.instagram.android",
+      "snapshot": null,
+      "expected": { "outcome": "allow", "reason": "FAIL_OPEN" }
+    },
+    {
+      "name": "schema diferente libera",
+      "pkg": "com.instagram.android",
+      "snapshot": {
+        "schemaVersion": 1,
+        "generatedAt": 1700000000000,
+        "timezone": "America/Sao_Paulo",
+        "horizonEnd": 1700129600000,
+        "pausedUntil": null,
+        "allowlist": [],
+        "segments": []
+      },
+      "expected": { "outcome": "allow", "reason": "FAIL_OPEN" }
+    },
+    {
+      "name": "snapshot velho libera",
+      "pkg": "com.instagram.android",
+      "snapshot": {
+        "schemaVersion": 2,
+        "generatedAt": 1699913599999,
+        "timezone": "America/Sao_Paulo",
+        "horizonEnd": 1700129600000,
+        "pausedUntil": null,
+        "allowlist": [],
+        "segments": [
+          {
+            "start": 1699996400000,
+            "end": 1700003600000,
+            "instanceId": "ri_morning",
+            "routineId": "r_morning",
+            "routineName": "Manhã",
+            "requiredTotal": 3,
+            "requiredPending": 1,
+            "pendingTitles": ["Estudar"],
+            "message": "Conclua as tarefas",
+            "packages": ["com.instagram.android"]
+          }
+        ]
+      },
+      "expected": { "outcome": "allow", "reason": "STALE" }
+    },
+    {
+      "name": "relogio adiantado alem do skew libera",
+      "pkg": "com.instagram.android",
+      "snapshot": {
+        "schemaVersion": 2,
+        "generatedAt": 1700000360000,
+        "timezone": "America/Sao_Paulo",
+        "horizonEnd": 1700129600000,
+        "pausedUntil": null,
+        "allowlist": [],
+        "segments": [
+          {
+            "start": 1699996400000,
+            "end": 1700003600000,
+            "instanceId": "ri_morning",
+            "routineId": "r_morning",
+            "routineName": "Manhã",
+            "requiredTotal": 3,
+            "requiredPending": 1,
+            "pendingTitles": ["Estudar"],
+            "message": "Conclua as tarefas",
+            "packages": ["com.instagram.android"]
+          }
+        ]
+      },
+      "expected": { "outcome": "allow", "reason": "STALE" }
+    },
+    {
+      "name": "excecao do usuario vence",
+      "pkg": "com.example.exception",
+      "expected": { "outcome": "allow", "reason": "EXCEPTION" }
+    },
+    {
+      "name": "pausa ativa libera",
+      "pkg": "com.instagram.android",
+      "snapshot": {
+        "schemaVersion": 2,
+        "generatedAt": 1700000000000,
+        "timezone": "America/Sao_Paulo",
+        "horizonEnd": 1700129600000,
+        "pausedUntil": 1700000600000,
+        "allowlist": [],
+        "segments": [
+          {
+            "start": 1699996400000,
+            "end": 1700003600000,
+            "instanceId": "ri_morning",
+            "routineId": "r_morning",
+            "routineName": "Manhã",
+            "requiredTotal": 3,
+            "requiredPending": 1,
+            "pendingTitles": ["Estudar"],
+            "message": "Conclua as tarefas",
+            "packages": ["com.instagram.android"]
+          }
+        ]
+      },
+      "expected": { "outcome": "allow", "reason": "PAUSED" }
+    },
+    {
+      "name": "sem segmento ativo libera",
+      "pkg": "com.instagram.android",
+      "now": 1699900000000,
+      "snapshot": {
+        "schemaVersion": 2,
+        "generatedAt": 1699900000000,
+        "timezone": "America/Sao_Paulo",
+        "horizonEnd": 1700029600000,
+        "pausedUntil": null,
+        "allowlist": [],
+        "segments": []
+      },
+      "expected": { "outcome": "allow", "reason": "NO_ACTIVE_SEGMENT" }
+    },
+    {
+      "name": "pacote nao selecionado libera",
+      "pkg": "com.example.other",
+      "expected": { "outcome": "allow", "reason": "NOT_SELECTED" }
+    },
+    {
+      "name": "bloqueia quando ha pendencia obrigatoria",
+      "pkg": "com.instagram.android",
+      "expected": {
+        "outcome": "block",
+        "reason": "PENDING_REQUIRED",
+        "instanceId": "ri_morning",
+        "routineId": "r_morning"
+      }
+    },
+    {
+      "name": "libera quando todas as obrigatorias estao concluidas",
+      "pkg": "com.instagram.android",
+      "now": 1700004000000,
+      "expected": { "outcome": "allow", "reason": "ALL_REQUIRED_DONE" }
+    },
+    {
+      "name": "sobreposicao bloqueia pelo segmento com pendencia de menor inicio",
+      "pkg": "com.google.android.youtube",
+      "now": 1700011000000,
+      "expected": {
+        "outcome": "block",
+        "reason": "PENDING_REQUIRED",
+        "instanceId": "ri_overlap",
+        "routineId": "r_overlap"
+      }
+    }
+  ]
+}

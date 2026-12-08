@@ -14,14 +14,13 @@ class BlockStatusDtoTest {
         generatedAt: Long = now,
         pausedUntil: Long? = null,
     ): PolicySnapshot = PolicySnapshot(
-        schemaVersion = 1,
+        schemaVersion = PolicySnapshot.SCHEMA_VERSION,
         generatedAt = generatedAt,
         timezone = "UTC",
+        horizonEnd = generatedAt + 36L * 60 * 60 * 1000,
         pausedUntil = pausedUntil,
         allowlist = emptySet(),
-        blockedPackages = emptySet(),
-        today = "2026-12-01",
-        instances = emptyList(),
+        segments = emptyList(),
     )
 
     @Test fun `deve marcar snapshot ausente como stale e sem idade`() {

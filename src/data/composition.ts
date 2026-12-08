@@ -8,6 +8,10 @@ import {
   type BlockedAppsRepository,
 } from './blocking/blocked-apps.repository';
 import {
+  createBlockingExceptionsRepository,
+  type BlockingExceptionsRepository,
+} from './blocking/blocking-exceptions.repository';
+import {
   createListsRepository,
   type ListsRepository,
 } from './lists/lists.repository';
@@ -46,6 +50,7 @@ export interface Repositories {
   occurrences: OccurrencesRepository;
   lists: ListsRepository;
   blockedApps: BlockedAppsRepository;
+  blockingExceptions: BlockingExceptionsRepository;
 }
 
 export function createRepositories(db: SqlExecutor): Repositories {
@@ -60,5 +65,6 @@ export function createRepositories(db: SqlExecutor): Repositories {
     occurrences: createOccurrencesRepository(db),
     lists: createListsRepository(db),
     blockedApps: createBlockedAppsRepository(db),
+    blockingExceptions: createBlockingExceptionsRepository(db),
   };
 }

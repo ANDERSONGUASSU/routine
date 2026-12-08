@@ -3,27 +3,15 @@ package dev.anderson.rotina.policy
 import android.util.Log
 import java.io.File
 
-class SnapshotStore(private val dir: File, private val isDebug: Boolean) {
+class SnapshotStore(private val dir: File) {
     private val file: File get() = File(dir, FILE_NAME)
     private var cachedMtime: Long = -1L
     private var cachedSize: Long = -1L
     private var cached: PolicySnapshot? = null
 
-    fun read(nowMs: Long): PolicySnapshot? {
-        val snapshot = readCachedOrFile()
-        if (shouldSeedDemo(nowMs, snapshot)) {
-            seedDemo(nowMs)
-            return readCachedOrFile()?.takeUnless { isInvalid(nowMs, it) }
-        }
-        if (isInvalid(nowMs, snapshot)) {
-            Log.w(TAG, "Snapshot invalid or stale; fail-open")
-            return null
-        }
-        return snapshot
-    }
+    fun read(): PolicySnapshot? = readCachedOrFile()?.takeIf { isSupported(it) }
 
-    fun peek(): PolicySnapshot? =
-        readCachedOrFile()?.takeIf { it.schemaVersion == PolicySnapshot.SCHEMA_VERSION }
+    fun peek(): PolicySnapshot? = read()
 
     fun write(raw: String): Boolean {
         val parsed = SnapshotParser.parse(raw) ?: return false
@@ -59,27 +47,8 @@ class SnapshotStore(private val dir: File, private val isDebug: Boolean) {
         cached = null; cachedMtime = -1L; cachedSize = -1L; return null
     }
 
-    private fun shouldSeedDemo(nowMs: Long, snapshot: PolicySnapshot?): Boolean =
-        isDebug && (snapshot == null || snapshot.isStale(nowMs))
-
-    private fun isInvalid(nowMs: Long, snapshot: PolicySnapshot?): Boolean =
-        snapshot == null ||
-            snapshot.schemaVersion != PolicySnapshot.SCHEMA_VERSION ||
-            snapshot.isStale(nowMs)
-
-    private fun seedDemo(nowMs: Long) {
-        runCatching {
-            dir.mkdirs()
-            val tmp = File(dir, "$FILE_NAME.tmp")
-            tmp.writeText(DemoSnapshotFactory.create(nowMs))
-            if (!tmp.renameTo(file)) {
-                file.writeText(DemoSnapshotFactory.create(nowMs))
-                tmp.delete()
-            }
-            clearCache()
-            Log.i(TAG, "Demo snapshot seeded")
-        }.onFailure { Log.w(TAG, "Failed to seed demo snapshot", it) }
-    }
+    private fun isSupported(snapshot: PolicySnapshot): Boolean =
+        snapshot.schemaVersion == PolicySnapshot.SCHEMA_VERSION
 
     companion object {
         const val FILE_NAME = "policy_snapshot.json"
