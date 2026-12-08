@@ -30,12 +30,18 @@ class OverlayController(
     fun hide() {
         overlay?.let { runCatching { wm.removeView(it) } }
         overlay = null
+        BlockingRuntime.overlayActive = false
     }
 
     private fun createView(): View? = runCatching {
-        inflate().also { addView(it); overlay = it }
+        inflate().also {
+            addView(it)
+            overlay = it
+            BlockingRuntime.overlayActive = true
+        }
     }.onFailure {
         overlay = null
+        BlockingRuntime.overlayActive = false
         android.util.Log.w("RotinaOverlay", "addView failed", it)
     }.getOrNull()
 
