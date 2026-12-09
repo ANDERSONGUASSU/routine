@@ -5,6 +5,8 @@ import { blockedAppValues, rowToBlockedApp } from './blocked-apps.mappers';
 export interface BlockedAppsRepository {
   listBlockedApps(): Promise<BlockedApp[]>;
   replaceBlockedApps(apps: BlockedApp[]): Promise<void>;
+  upsertBlockedApp(app: BlockedApp): Promise<void>;
+  removeBlockedApp(packageName: string): Promise<void>;
 }
 
 export function createBlockedAppsRepository(
@@ -27,6 +29,24 @@ export function createBlockedAppsRepository(
           blockedAppValues(app),
         );
       }
+    },
+
+    async upsertBlockedApp(app: BlockedApp): Promise<void> {
+      await db.execute(
+        `INSERT INTO blocked_apps (package, label, enabled, scope, created_at)
+         VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(package) DO UPDATE SET
+           label = excluded.label,
+           enabled = excluded.enabled,
+           scope = excluded.scope;`,
+        blockedAppValues(app),
+      );
+    },
+
+    async removeBlockedApp(packageName: string): Promise<void> {
+      await db.execute('DELETE FROM blocked_apps WHERE package = ?;', [
+        packageName,
+      ]);
     },
   };
 }
