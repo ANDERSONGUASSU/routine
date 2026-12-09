@@ -3,31 +3,38 @@ package dev.anderson.rotina.blocking
 import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Button
-import android.widget.TextView
 import dev.anderson.rotina.R
 import dev.anderson.rotina.policy.PolicySegment
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class OverlayController(
     private val context: Context,
     private val onBackToHome: () -> Unit,
-) {
+    private val onOpenRotina: () -> Unit = {},
+) : BlockOverlay {
     private val wm = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+    private val binder = OverlayBinder(context)
     private var overlay: View? = null
 
-    fun show(segment: PolicySegment) {
+    override val isVisible: Boolean
+        get() = overlay != null
+
+    override fun show(segment: PolicySegment) {
         val view = overlay ?: createView() ?: return
-        bind(view, segment)
+        binder.bind(view, segment)
         view.requestFocus()
     }
 
-    fun hide() {
+    override fun update(segment: PolicySegment) {
+        overlay?.let { binder.bind(it, segment) }
+    }
+
+    override fun hide() {
         overlay?.let { runCatching { wm.removeView(it) } }
         overlay = null
         BlockingRuntime.overlayActive = false
@@ -42,41 +49,26 @@ class OverlayController(
     }.onFailure {
         overlay = null
         BlockingRuntime.overlayActive = false
-        android.util.Log.w("RotinaOverlay", "addView failed", it)
+        android.util.Log.w(TAG, "addView failed", it)
     }.getOrNull()
 
     private fun inflate(): View {
-        val inflater = LayoutInflater.from(context)
-        val view = inflater.inflate(R.layout.overlay_blocked, null)
+        val view = LayoutInflater.from(context).inflate(R.layout.overlay_blocked, null)
+        (view as? ViewGroup)?.descendantFocusability =
+            ViewGroup.FOCUS_BLOCK_DESCENDANTS
         view.isFocusableInTouchMode = true
-        view.setOnKeyListener { _, keyCode, _ -> keyCode == android.view.KeyEvent.KEYCODE_BACK }
+        view.setOnKeyListener { _, keyCode, _ -> keyCode == KeyEvent.KEYCODE_BACK }
         view.findViewById<Button>(R.id.block_back).setOnClickListener { onBackToHome() }
         view.findViewById<Button>(R.id.block_open).setOnClickListener { openApp() }
+        view.findViewById<Button>(R.id.block_pause).setOnClickListener {
+            // Etapa 7 conecta a pausa autenticada.
+        }
         return view
     }
 
-    private fun bind(view: View, s: PolicySegment) {
-        view.findViewById<TextView>(R.id.block_routine).text = s.routineName
-        view.findViewById<TextView>(R.id.block_progress).text =
-            context.getString(R.string.block_progress, s.requiredPending, s.requiredTotal)
-        view.findViewById<TextView>(R.id.block_until).text =
-            context.getString(R.string.block_until, formatTime(s.end))
-        view.findViewById<TextView>(R.id.block_tasks).text = formatTasks(s.pendingTitles)
-        view.findViewById<TextView>(R.id.block_message).text = s.message
-    }
-
-    private fun formatTime(epochMs: Long): String =
-        SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(epochMs))
-
-    private fun formatTasks(titles: List<String>): String {
-        val shown = titles.take(5)
-        val extra = titles.size - shown.size
-        val base = shown.joinToString("\n") { "• $it" }
-        return if (extra > 0) "$base\n+${extra}" else base
-    }
-
     private fun openApp() {
-        val intent = context.packageManager.getLaunchIntentForPackage("dev.anderson.rotina")
+        onOpenRotina()
+        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)
             ?: Intent().setClassName(context, "dev.anderson.rotina.MainActivity")
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         runCatching { context.startActivity(intent) }
@@ -91,5 +83,9 @@ class OverlayController(
             PixelFormat.TRANSLUCENT,
         )
         wm.addView(view, params)
+    }
+
+    companion object {
+        private const val TAG = "RotinaOverlay"
     }
 }
