@@ -8,7 +8,7 @@ import { syncPolicy } from '../bootstrap/sync-policy';
 export function useAppReconcile(
   layer: DataLayer | null,
   onReconciled: () => void,
-): void {
+): () => Promise<void> {
   const resync = useCallback(async () => {
     if (!layer) return;
     try {
@@ -33,4 +33,6 @@ export function useAppReconcile(
       subscription.remove();
     };
   }, [layer, resync]);
+
+  return resync;
 }
