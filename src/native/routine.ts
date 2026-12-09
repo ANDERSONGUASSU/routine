@@ -1,5 +1,12 @@
-import type { BlockStatus, PermissionStatus, Spec } from './NativeRoutine';
+import type {
+  BlockStatus,
+  InstalledApp,
+  PermissionStatus,
+  Spec,
+} from './NativeRoutine';
 import NativeRoutine from './NativeRoutine';
+
+export type { InstalledApp } from './NativeRoutine';
 
 export const EMPTY_BLOCK_STATUS: BlockStatus = {
   accessibilityEnabled: false,
@@ -22,6 +29,8 @@ export const EMPTY_PERMISSION_STATUS: PermissionStatus = {
 export type RoutineBridge = {
   getBlockStatus(): Promise<BlockStatus>;
   getPermissionStatus(): Promise<PermissionStatus>;
+  listInstalledApps(): Promise<InstalledApp[]>;
+  getAppIcon(packageName: string): Promise<string | null>;
   writePolicySnapshot(json: string): Promise<void>;
   isDeviceSecure(): Promise<boolean>;
   openAccessibilitySettings(): Promise<void>;
@@ -48,6 +57,14 @@ export function createRoutineBridge(
   return {
     getBlockStatus: blockStatus,
     getPermissionStatus: permissionStatus,
+    listInstalledApps: () =>
+      native?.listInstalledApps
+        ? native.listInstalledApps().catch(() => [])
+        : Promise.resolve([]),
+    getAppIcon: (packageName: string) =>
+      native?.getAppIcon
+        ? native.getAppIcon(packageName).catch(() => null)
+        : Promise.resolve(null),
     writePolicySnapshot: json =>
       native?.writePolicySnapshot
         ? native.writePolicySnapshot(json)
