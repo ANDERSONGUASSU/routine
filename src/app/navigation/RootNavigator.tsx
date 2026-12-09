@@ -3,11 +3,11 @@ import { DashboardScreen } from '../../features/dashboard/screens/DashboardScree
 import { useDashboardStore } from '../../features/dashboard/state/dashboard.store';
 import { ListsScreen } from '../../features/lists/screens/ListsScreen';
 import { RoutinesScreen } from '../../features/routines/screens/RoutinesScreen';
-import { SettingsScreen } from '../../features/settings/screens/SettingsScreen';
 import { StatsScreen } from '../../features/stats/screens/StatsScreen';
 import { useAppTheme } from '../../ui/theme';
 import { tabBarIcons } from './TabBarIcons';
 import { useAppReconcile } from './use-app-reconcile';
+import { SettingsStack } from './SettingsStack';
 
 const Tab = createBottomTabNavigator();
 
@@ -15,7 +15,7 @@ export function RootNavigator() {
   const theme = useAppTheme();
   const layer = useDashboardStore(state => state.layer);
   const bump = useDashboardStore(state => state.bump);
-  useAppReconcile(layer, bump);
+  const resync = useAppReconcile(layer, bump);
   return (
     <Tab.Navigator
       screenOptions={{
@@ -64,12 +64,17 @@ export function RootNavigator() {
       />
       <Tab.Screen
         name="Settings"
-        component={SettingsScreen}
         options={{
           title: 'Ajustes',
           tabBarIcon: tabBarIcons.Settings,
         }}
-      />
+      >
+        {() =>
+          layer ? (
+            <SettingsStack layer={layer} onPolicyChanged={resync} />
+          ) : null
+        }
+      </Tab.Screen>
     </Tab.Navigator>
   );
 }
