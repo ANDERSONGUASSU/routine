@@ -5,6 +5,7 @@ import android.content.Intent
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import dev.anderson.rotina.policy.SnapshotStore
+import dev.anderson.rotina.watchdog.HealthNotification
 
 class BlockAccessibilityService : AccessibilityService() {
     private var store: SnapshotStore? = null
@@ -29,6 +30,7 @@ class BlockAccessibilityService : AccessibilityService() {
         resolver = ForegroundResolver(this)
         watcher = SnapshotWatcher(this) { refresh(invalidate = true) }
         seedForeground()
+        HealthNotification.cancelAccessibility(this)
         Log.i(TAG, "BlockAccessibilityService connected")
     }
 
@@ -70,6 +72,7 @@ class BlockAccessibilityService : AccessibilityService() {
 
     override fun onUnbind(intent: Intent?): Boolean {
         clearOverlay()
+        dev.anderson.rotina.watchdog.HealthCheck.reconcileAccessibility(this)
         return super.onUnbind(intent)
     }
 
