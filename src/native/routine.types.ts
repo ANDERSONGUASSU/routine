@@ -1,1 +1,5 @@
-export type { BlockStatus, PermissionStatus } from './NativeRoutine';
+export type {
+  BlockStatus,
+  InstalledApp,
+  PermissionStatus,
+} from './NativeRoutine';

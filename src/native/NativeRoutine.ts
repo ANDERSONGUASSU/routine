@@ -19,9 +19,17 @@ export type PermissionStatus = {
   usageAccessGranted: boolean;
 };
 
+export type InstalledApp = {
+  packageName: string;
+  label: string;
+  isSystem: boolean;
+};
+
 export interface Spec extends TurboModule {
   getBlockStatus(): Promise<BlockStatus>;
   getPermissionStatus(): Promise<PermissionStatus>;
+  listInstalledApps(): Promise<InstalledApp[]>;
+  getAppIcon(packageName: string): Promise<string | null>;
   writePolicySnapshot(json: string): Promise<void>;
   isDeviceSecure(): Promise<boolean>;
   openAccessibilitySettings(): Promise<void>;
