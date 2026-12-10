@@ -1,13 +1,27 @@
+import { View } from 'react-native';
 import { AppText } from '../../../ui/components/AppText';
 import { Screen } from '../../../ui/components/Screen';
 import { SectionHeader } from '../../../ui/components/SectionHeader';
 import { useAppTheme } from '../../../ui/theme';
 import { NotificationsSection } from '../../notifications';
+import { SettingsLinkRow } from '../components/SettingsLinkRow';
 
-export function SettingsScreen() {
+export interface SettingsScreenProps {
+  onOpenBlockedApps?: () => void;
+}
+
+export function SettingsScreen({ onOpenBlockedApps }: SettingsScreenProps) {
   const theme = useAppTheme();
   return (
     <Screen scroll>
+      <SectionHeader title="Bloqueio" />
+      <View style={{ marginBottom: theme.spacing.xl }}>
+        <SettingsLinkRow
+          title="Apps bloqueados"
+          description="Escolha o que fica bloqueado durante as rotinas"
+          onPress={() => onOpenBlockedApps?.()}
+        />
+      </View>
       <SectionHeader title="Notificações" />
       <NotificationsSection />
       <AppText variant="caption" muted style={{ marginTop: theme.spacing.xl }}>
