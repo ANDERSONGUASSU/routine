@@ -7,4 +7,8 @@
     <string name="block_open_rotina">Abrir Rotina</string>
     <string name="block_pause">Pausar</string>
     <string name="block_back">Voltar</string>
+    <string name="health_channel_name">Saúde do bloqueio</string>
+    <string name="health_channel_desc">Avisos quando o bloqueio precisa de atenção</string>
+    <string name="health_accessibility_title">Acessibilidade desativada</string>
+    <string name="health_accessibility_text">O bloqueio do Rotina parou. Toque para reativar a acessibilidade.</string>
 </resources>
